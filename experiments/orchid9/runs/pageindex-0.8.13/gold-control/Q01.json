@@ -1,0 +1,36 @@
+{
+  "id": "Q01",
+  "system": "pageindex_oracle",
+  "status": "answer",
+  "pages": [
+    1
+  ],
+  "arguments": {
+    "doc_name": "doc1.pdf",
+    "pages": "1"
+  },
+  "tool_output": {
+    "success": true,
+    "doc_name": "doc1.pdf",
+    "total_pages": 8,
+    "requested_pages": "1",
+    "returned_pages": "1",
+    "content": [
+      {
+        "page": 1,
+        "text": "1. Service catalogue and work queues\nThe Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The\nproduction queue is called orchid-jobs. The staging queue is orchard-test; its consumer is not in the\nlive incident workflow.\nFor failed delivery the production worker permits at most three retries after the original attempt.\nStaging permits one retry for quicker fault injection. User-facing HTTP clients retry only once, and only\non a documented transport error.\nA worker must preserve the incident identifier across retries; generating a new identifier defeats\nduplicate detection. Failed events are written to the dead-letter queue for subsequent review.\nFictional benchmark fixture  no real company or private data\n1\n"
+      }
+    ],
+    "next_steps": {
+      "summary": "Successfully retrieved content for 1 page.",
+      "options": [
+        "Use get_document_structure() to understand document organization",
+        "Request additional pages as needed"
+      ]
+    }
+  },
+  "tool_error": false,
+  "response": "Three",
+  "finish_reason": "stop",
+  "elapsed_s": 0.7180126669700257
+}

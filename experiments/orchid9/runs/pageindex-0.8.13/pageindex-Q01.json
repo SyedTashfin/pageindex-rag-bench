@@ -1,0 +1,307 @@
+{
+  "system": "pageindex",
+  "stage": "answer",
+  "id": "Q01",
+  "status": "tool_only",
+  "pages": [
+    1,
+    5
+  ],
+  "response": "{\"success\": true, \"doc_name\": \"doc1.pdf\", \"total_pages\": 8, \"requested_pages\": \"10\", \"content\": [], \"next_steps\": {\"summary\": \"Page 10 was out of range. Requested pages were retrieved: 1 and 5.\", \"options\": [\"Request additional pages as needed\", \"Use get_document_structure() to understand document organization\"]}}",
+  "envelope": {
+    "id": "chatcmpl-ef60a27737014bd39974278390612070",
+    "object": "chat.completion",
+    "created": 1797971354,
+    "model": "ollama/qwen2.5:3b-instruct",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"success\": true, \"doc_name\": \"doc1.pdf\", \"total_pages\": 8, \"requested_pages\": \"10\", \"content\": [], \"next_steps\": {\"summary\": \"Page 10 was out of range. Requested pages were retrieved: 1 and 5.\", \"options\": [\"Request additional pages as needed\", \"Use get_document_structure() to understand document organization\"]}}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 10851,
+      "completion_tokens": 160,
+      "total_tokens": 11011,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "request_usage_entries": [
+        {
+          "prompt_tokens": 1745,
+          "completion_tokens": 19,
+          "total_tokens": 1764,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "prompt_tokens": 1958,
+          "completion_tokens": 24,
+          "total_tokens": 1982,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "prompt_tokens": 3354,
+          "completion_tokens": 32,
+          "total_tokens": 3386,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        {
+          "prompt_tokens": 3794,
+          "completion_tokens": 85,
+          "total_tokens": 3879,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      ]
+    },
+    "messages": [
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_f7fa0816-9651-4d6d-bbce-5825f21916c6",
+            "type": "function",
+            "function": {
+              "name": "get_document",
+              "arguments": "{\"doc_name\": \"doc1.pdf\"}"
+            }
+          }
+        ],
+        "model": "ollama/qwen2.5:3b-instruct"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_f7fa0816-9651-4d6d-bbce-5825f21916c6",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\": true, \"name\": \"doc1.pdf\", \"description\": \"This document outlines various operational procedures and technical specifications for an fictional incident assistant system, including service management, on-call response, model selection, deployment strategies, data retention policies, access controls, and reporting mechanisms.\", \"status\": \"completed\", \"created_at\": \"2026-12-22T20:28:56.657Z\", \"page_count\": 8, \"folder_id\": null, \"next_steps\": {\"summary\": \"Document is ready for analysis and querying.\", \"options\": [\"Document is ready for analysis.\", \"This document has 8 pages.\", \"First explore structure: get_document_structure(doc_name: \\\"doc1.pdf\\\")\", \"Then extract key pages: get_page_content(doc_name: \\\"doc1.pdf\\\", pages: \\\"1,5,10\\\")\"]}}"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_02189157-faa6-46ad-bee0-b6940a0b414d",
+            "type": "function",
+            "function": {
+              "name": "get_document_structure",
+              "arguments": "{\"doc_name\": \"doc1.pdf\"}"
+            }
+          }
+        ],
+        "model": "ollama/qwen2.5:3b-instruct"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_02189157-faa6-46ad-bee0-b6940a0b414d",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\": true, \"doc_name\": \"doc1.pdf\", \"structure\": [{\"title\": \"Preface\", \"node_id\": \"0000\", \"start_index\": 1, \"end_index\": 1, \"summary\": \"1. Service catalogue and work queues\\nThe Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The production queue is called orchid-jobs. The staging queue is orchard-test; its consumer is not in the live incident workflow.\\nFor failed delivery the production worker permits at most three retries after the original attempt. Staging permits one retry for quicker fault injection. User-facing HTTP clients retry only once, and only on a documented transport error.\\nA worker must preserve the incident identifier across retries; generating a new identifier defeats duplicate detection. Failed events are written to the dead-letter queue for subsequent review.\\nFictional benchmark fixture • no real company or private data\\n1\"}, {\"title\": \"2. On-call response and escalation\", \"node_id\": \"0001\", \"start_index\": 2, \"end_index\": 2, \"summary\": \"2. On-call response and escalation\\nSeverity P1 is used when the public service cannot process requests. Investigators must acknowledge a P1 within two minutes. If a P1 is not acknowledged within seven minutes after the first alert, automatically escalate to the secondary on-call engineer.\\nFor P2, the acknowledgement target is 15 minutes. The product owner receives a summary later in the day, not the initial escalation. An alert is not resolved solely because the primary engineer acknowledges it.\\nThe incident commander can suppress duplicate notifications but must retain the original alert time in the incident record.\\nFictional benchmark fixture • no real company or private data\\n2\"}, {\"title\": \"3. Model routing and fallback\", \"node_id\": \"0002\", \"start_index\": 3, \"end_index\": 3, \"summary\": \"3. Model routing and fallback\\nThe local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback is invoked only after the primary model returns a transport error or a malformed structured response.\\nThe generation service enforces an input budget of 1800 tokens per call; the output budget is 240 tokens. Unused output budget cannot enlarge the input budget. The offline test stub uses a lower limit of 120 tokens.\\nThe caller records the selected model alias and validation status. An unvalidated answer must not be used to execute a remediation.\\nFictional benchmark fixture • no real company or private data\\n3\"}, {\"title\": \"4. Deployment and rollback\", \"node_id\": \"0003\", \"start_index\": 4, \"end_index\": 4, \"summary\": \"4. Deployment and rollback\\nFor release promotion, a canary receives ten percent of traffic before wider rollout. The deployment automation rolls back the canary when its HTTP error rate exceeds 2.5 percent for four consecutive minutes.\\nThe warning threshold is 1.0 percent over eight minutes, which raises an alert but does not automatically roll back. For the staging environment, teams may manually reset after any error.\\nRollback restores the previous immutable release image; operator notes describe what was restored and why.\\nFictional benchmark fixture • no real company or private data\\n4\"}, {\"title\": \"5. Data retention and deletion\", \"node_id\": \"0004\", \"start_index\": 5, \"end_index\": 5, \"summary\": \"5. Data retention and deletion\\nThe routine incident evidence store retains investigation artefacts for 21 days. Security audit events are retained for 180 days. Temporary transcription buffers expire after 48 hours.\\nThe retention job runs daily and removes records based on creation time unless an incident is under a documented hold. Retention does not authorize the disclosure of stored data to an external party. The three stores serve different purposes and their retention limits must not be substituted for one another.\\nFictional benchmark fixture • no real company or private data\\n5\"}, {\"title\": \"6. Approval and access boundaries\", \"node_id\": \"0005\", \"start_index\": 6, \"end_index\": 6, \"summary\": \"6. Approval and access boundaries\\nA generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be published to the dashboard. The Ops Lead role authorizes deployment changes, not routine report publication.\\nA Service Reader has access to published investigations only. The incident commander can request a new draft but cannot silently bypass review. The event audit trail records who approved and when.\\nThe system checks the caller role on the server for every approval request; hiding buttons is not considered authorization.\\nFictional benchmark fixture • no real company or private data\\n6\"}, {\"title\": \"7. Document retrieval and traceability\", \"node_id\": \"0006\", \"start_index\": 7, \"end_index\": 7, \"summary\": \"7. Document retrieval and traceability\\nThe evidence service attaches a source page identifier to each retrieved passage. The agent may cite supporting material, but the absence of citations should cause the reviewer to flag the answer for verification.\\nFor the staging demo, an index contains only synthetic data. The demo retrieval budget is five passages per question. A passage with an unavailable document reference is discarded before generation.\\nThe retrieval budget is not the model token budget. Changing the number of passages may affect latency and answer coverage.\\nFictional benchmark fixture • no real company or private data\\n7\"}, {\"title\": \"8. Incident triage and status reporting\", \"node_id\": \"0007\", \"start_index\": 8, \"end_index\": 8, \"summary\": \"8. Incident triage and status reporting\\nFor an incident whose confidence is below the review threshold, the investigation report status is NEEDS_REVIEW. A successful automated report uses the REVIEWED status only after human approval; a transport error uses FAILED.\\nSandbox evaluations are carried out using the local runner and do not call a billed inference API. A report should list which evidence sources it consulted and which ones were unavailable.\\nThe operator must distinguish a timed-out model call from a decision not to answer. Neither is silently converted into a successful diagnosis.\\nFictional benchmark fixture • no real company or private data\\n8\"}], \"next_steps\": {\"summary\": \"Document structure retrieved successfully.\", \"options\": [\"Use get_page_content() to extract specific content from pages\"]}}"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_185811e2-5fd3-453f-8f6a-9d29d1aa84ab",
+            "type": "function",
+            "function": {
+              "name": "get_page_content",
+              "arguments": "{\"doc_name\": \"doc1.pdf\", \"pages\": \"1,5,10\"}"
+            }
+          }
+        ],
+        "model": "ollama/qwen2.5:3b-instruct"
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_185811e2-5fd3-453f-8f6a-9d29d1aa84ab",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\": true, \"doc_name\": \"doc1.pdf\", \"total_pages\": 8, \"requested_pages\": \"1,5,10\", \"returned_pages\": \"1,5\", \"content\": [{\"page\": 1, \"text\": \"1. Service catalogue and work queues\\nThe Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The\\nproduction queue is called orchid-jobs. The staging queue is orchard-test; its consumer is not in the\\nlive incident workflow.\\nFor failed delivery the production worker permits at most three retries after the original attempt.\\nStaging permits one retry for quicker fault injection. User-facing HTTP clients retry only once, and only\\non a documented transport error.\\nA worker must preserve the incident identifier across retries; generating a new identifier defeats\\nduplicate detection. Failed events are written to the dead-letter queue for subsequent review.\\nFictional benchmark fixture  no real company or private data\\n1\\n\"}, {\"page\": 5, \"text\": \"5. Data retention and deletion\\nThe routine incident evidence store retains investigation artefacts for 21 days. Security audit events\\nare retained for 180 days. Temporary transcription buffers expire after 48 hours.\\nThe retention job runs daily and removes records based on creation time unless an incident is under a\\ndocumented hold. Retention does not authorize the disclosure of stored data to an external party.\\nThe three stores serve different purposes and their retention limits must not be substituted for one\\nanother.\\nFictional benchmark fixture  no real company or private data\\n5\\n\"}], \"next_steps\": {\"summary\": \"Retrieved 2 of 3 requested pages. Pages 10 were out of range.\", \"options\": [\"Document has 8 pages total - request pages 1-8\", \"Use get_document_structure() to understand document organization\", \"Request additional pages as needed\"]}}"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "{\"success\": true, \"doc_name\": \"doc1.pdf\", \"total_pages\": 8, \"requested_pages\": \"10\", \"content\": [], \"next_steps\": {\"summary\": \"Page 10 was out of range. Requested pages were retrieved: 1 and 5.\", \"options\": [\"Request additional pages as needed\", \"Use get_document_structure() to understand document organization\"]}}",
+        "model": "ollama/qwen2.5:3b-instruct"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_document",
+      "arguments": {
+        "doc_name": "doc1.pdf"
+      },
+      "is_error": false,
+      "output": {
+        "success": true,
+        "name": "doc1.pdf",
+        "description": "This document outlines various operational procedures and technical specifications for an fictional incident assistant system, including service management, on-call response, model selection, deployment strategies, data retention policies, access controls, and reporting mechanisms.",
+        "status": "completed",
+        "created_at": "2026-12-22T20:28:56.657Z",
+        "page_count": 8,
+        "folder_id": null,
+        "next_steps": {
+          "summary": "Document is ready for analysis and querying.",
+          "options": [
+            "Document is ready for analysis.",
+            "This document has 8 pages.",
+            "First explore structure: get_document_structure(doc_name: \"doc1.pdf\")",
+            "Then extract key pages: get_page_content(doc_name: \"doc1.pdf\", pages: \"1,5,10\")"
+          ]
+        }
+      }
+    },
+    {
+      "name": "get_document_structure",
+      "arguments": {
+        "doc_name": "doc1.pdf"
+      },
+      "is_error": false,
+      "output": {
+        "success": true,
+        "doc_name": "doc1.pdf",
+        "structure": [
+          {
+            "title": "Preface",
+            "node_id": "0000",
+            "start_index": 1,
+            "end_index": 1,
+            "summary": "1. Service catalogue and work queues\nThe Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The production queue is called orchid-jobs. The staging queue is orchard-test; its consumer is not in the live incident workflow.\nFor failed delivery the production worker permits at most three retries after the original attempt. Staging permits one retry for quicker fault injection. User-facing HTTP clients retry only once, and only on a documented transport error.\nA worker must preserve the incident identifier across retries; generating a new identifier defeats duplicate detection. Failed events are written to the dead-letter queue for subsequent review.\nFictional benchmark fixture • no real company or private data\n1"
+          },
+          {
+            "title": "2. On-call response and escalation",
+            "node_id": "0001",
+            "start_index": 2,
+            "end_index": 2,
+            "summary": "2. On-call response and escalation\nSeverity P1 is used when the public service cannot process requests. Investigators must acknowledge a P1 within two minutes. If a P1 is not acknowledged within seven minutes after the first alert, automatically escalate to the secondary on-call engineer.\nFor P2, the acknowledgement target is 15 minutes. The product owner receives a summary later in the day, not the initial escalation. An alert is not resolved solely because the primary engineer acknowledges it.\nThe incident commander can suppress duplicate notifications but must retain the original alert time in the incident record.\nFictional benchmark fixture • no real company or private data\n2"
+          },
+          {
+            "title": "3. Model routing and fallback",
+            "node_id": "0002",
+            "start_index": 3,
+            "end_index": 3,
+            "summary": "3. Model routing and fallback\nThe local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback is invoked only after the primary model returns a transport error or a malformed structured response.\nThe generation service enforces an input budget of 1800 tokens per call; the output budget is 240 tokens. Unused output budget cannot enlarge the input budget. The offline test stub uses a lower limit of 120 tokens.\nThe caller records the selected model alias and validation status. An unvalidated answer must not be used to execute a remediation.\nFictional benchmark fixture • no real company or private data\n3"
+          },
+          {
+            "title": "4. Deployment and rollback",
+            "node_id": "0003",
+            "start_index": 4,
+            "end_index": 4,
+            "summary": "4. Deployment and rollback\nFor release promotion, a canary receives ten percent of traffic before wider rollout. The deployment automation rolls back the canary when its HTTP error rate exceeds 2.5 percent for four consecutive minutes.\nThe warning threshold is 1.0 percent over eight minutes, which raises an alert but does not automatically roll back. For the staging environment, teams may manually reset after any error.\nRollback restores the previous immutable release image; operator notes describe what was restored and why.\nFictional benchmark fixture • no real company or private data\n4"
+          },
+          {
+            "title": "5. Data retention and deletion",
+            "node_id": "0004",
+            "start_index": 5,
+            "end_index": 5,
+            "summary": "5. Data retention and deletion\nThe routine incident evidence store retains investigation artefacts for 21 days. Security audit events are retained for 180 days. Temporary transcription buffers expire after 48 hours.\nThe retention job runs daily and removes records based on creation time unless an incident is under a documented hold. Retention does not authorize the disclosure of stored data to an external party. The three stores serve different purposes and their retention limits must not be substituted for one another.\nFictional benchmark fixture • no real company or private data\n5"
+          },
+          {
+            "title": "6. Approval and access boundaries",
+            "node_id": "0005",
+            "start_index": 6,
+            "end_index": 6,
+            "summary": "6. Approval and access boundaries\nA generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be published to the dashboard. The Ops Lead role authorizes deployment changes, not routine report publication.\nA Service Reader has access to published investigations only. The incident commander can request a new draft but cannot silently bypass review. The event audit trail records who approved and when.\nThe system checks the caller role on the server for every approval request; hiding buttons is not considered authorization.\nFictional benchmark fixture • no real company or private data\n6"
+          },
+          {
+            "title": "7. Document retrieval and traceability",
+            "node_id": "0006",
+            "start_index": 7,
+            "end_index": 7,
+            "summary": "7. Document retrieval and traceability\nThe evidence service attaches a source page identifier to each retrieved passage. The agent may cite supporting material, but the absence of citations should cause the reviewer to flag the answer for verification.\nFor the staging demo, an index contains only synthetic data. The demo retrieval budget is five passages per question. A passage with an unavailable document reference is discarded before generation.\nThe retrieval budget is not the model token budget. Changing the number of passages may affect latency and answer coverage.\nFictional benchmark fixture • no real company or private data\n7"
+          },
+          {
+            "title": "8. Incident triage and status reporting",
+            "node_id": "0007",
+            "start_index": 8,
+            "end_index": 8,
+            "summary": "8. Incident triage and status reporting\nFor an incident whose confidence is below the review threshold, the investigation report status is NEEDS_REVIEW. A successful automated report uses the REVIEWED status only after human approval; a transport error uses FAILED.\nSandbox evaluations are carried out using the local runner and do not call a billed inference API. A report should list which evidence sources it consulted and which ones were unavailable.\nThe operator must distinguish a timed-out model call from a decision not to answer. Neither is silently converted into a successful diagnosis.\nFictional benchmark fixture • no real company or private data\n8"
+          }
+        ],
+        "next_steps": {
+          "summary": "Document structure retrieved successfully.",
+          "options": [
+            "Use get_page_content() to extract specific content from pages"
+          ]
+        }
+      }
+    },
+    {
+      "name": "get_page_content",
+      "arguments": {
+        "doc_name": "doc1.pdf",
+        "pages": "1,5,10"
+      },
+      "is_error": false,
+      "output": {
+        "success": true,
+        "doc_name": "doc1.pdf",
+        "total_pages": 8,
+        "requested_pages": "1,5,10",
+        "returned_pages": "1,5",
+        "content": [
+          {
+            "page": 1,
+            "text": "1. Service catalogue and work queues\nThe Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The\nproduction queue is called orchid-jobs. The staging queue is orchard-test; its consumer is not in the\nlive incident workflow.\nFor failed delivery the production worker permits at most three retries after the original attempt.\nStaging permits one retry for quicker fault injection. User-facing HTTP clients retry only once, and only\non a documented transport error.\nA worker must preserve the incident identifier across retries; generating a new identifier defeats\nduplicate detection. Failed events are written to the dead-letter queue for subsequent review.\nFictional benchmark fixture  no real company or private data\n1\n"
+          },
+          {
+            "page": 5,
+            "text": "5. Data retention and deletion\nThe routine incident evidence store retains investigation artefacts for 21 days. Security audit events\nare retained for 180 days. Temporary transcription buffers expire after 48 hours.\nThe retention job runs daily and removes records based on creation time unless an incident is under a\ndocumented hold. Retention does not authorize the disclosure of stored data to an external party.\nThe three stores serve different purposes and their retention limits must not be substituted for one\nanother.\nFictional benchmark fixture  no real company or private data\n5\n"
+          }
+        ],
+        "next_steps": {
+          "summary": "Retrieved 2 of 3 requested pages. Pages 10 were out of range.",
+          "options": [
+            "Document has 8 pages total - request pages 1-8",
+            "Use get_document_structure() to understand document organization",
+            "Request additional pages as needed"
+          ]
+        }
+      }
+    }
+  ],
+  "elapsed_s": 13.164896875037812
+}

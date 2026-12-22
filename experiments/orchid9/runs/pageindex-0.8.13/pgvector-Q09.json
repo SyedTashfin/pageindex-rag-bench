@@ -1,0 +1,66 @@
+{
+  "system": "pgvector",
+  "stage": "answer",
+  "id": "Q09",
+  "status": "answer",
+  "pages": [
+    2,
+    4,
+    5,
+    6,
+    7
+  ],
+  "response": "None",
+  "answer": {
+    "response": "None",
+    "retrieved_pages": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "latency_s": 1.5474791526794434,
+    "prompt_tokens": 766,
+    "completion_tokens": 2,
+    "cost_usd": 0.0,
+    "context_chars": 3282,
+    "raw": {
+      "top_k": 5,
+      "sources": [
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 5,
+          "similarity": 0.5804,
+          "preview": "b'5. Data retention and deletion The routine incident evidence store retains investigation artefacts for 21 days. Security audit events are retained for 180 day"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 6,
+          "similarity": 0.5438,
+          "preview": "b'6. Approval and access boundaries A generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be pu"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 4,
+          "similarity": 0.5355,
+          "preview": "b'4. Deployment and rollback For release promotion, a canary receives ten percent of traffic before wider rollout. The deployment automation rolls back the cana"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 2,
+          "similarity": 0.5185,
+          "preview": "b'2. On-call response and escalation Severity P1 is used when the public service cannot process requests. Investigators must acknowledge a P1 within two minutes"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 7,
+          "similarity": 0.5116,
+          "preview": "b'7. Document retrieval and traceability The evidence service attaches a source page identifier to each retrieved passage. The agent may cite supporting materia"
+        }
+      ],
+      "retrieval_s": 0.12194514274597168
+    }
+  },
+  "elapsed_s": 1.5748149169958197
+}

@@ -1,0 +1,66 @@
+{
+  "system": "pgvector",
+  "stage": "answer",
+  "id": "Q01",
+  "status": "answer",
+  "pages": [
+    1,
+    3,
+    4,
+    5,
+    8
+  ],
+  "response": "3",
+  "answer": {
+    "response": "3",
+    "retrieved_pages": [
+      1,
+      3,
+      4,
+      5,
+      8
+    ],
+    "latency_s": 1.7599949836730957,
+    "prompt_tokens": 808,
+    "completion_tokens": 2,
+    "cost_usd": 0.0,
+    "context_chars": 3374,
+    "raw": {
+      "top_k": 5,
+      "sources": [
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 1,
+          "similarity": 0.6877,
+          "preview": "b'1. Service catalogue and work queues The Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The production queue is c"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 4,
+          "similarity": 0.6359,
+          "preview": "b'4. Deployment and rollback For release promotion, a canary receives ten percent of traffic before wider rollout. The deployment automation rolls back the cana"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 8,
+          "similarity": 0.5654,
+          "preview": "b'8. Incident triage and status reporting For an incident whose confidence is below the review threshold, the investigation report status is NEEDS_REVIEW. A suc"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 5,
+          "similarity": 0.5629,
+          "preview": "b'5. Data retention and deletion The routine incident evidence store retains investigation artefacts for 21 days. Security audit events are retained for 180 day"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 3,
+          "similarity": 0.5472,
+          "preview": "b'3. Model routing and fallback The local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback is invoked only after t"
+        }
+      ],
+      "retrieval_s": 0.10388588905334473
+    }
+  },
+  "elapsed_s": 1.79439812497003
+}

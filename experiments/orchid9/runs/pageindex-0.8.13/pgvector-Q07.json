@@ -1,0 +1,66 @@
+{
+  "system": "pgvector",
+  "stage": "answer",
+  "id": "Q07",
+  "status": "answer",
+  "pages": [
+    3,
+    4,
+    6,
+    7,
+    8
+  ],
+  "response": "5",
+  "answer": {
+    "response": "5",
+    "retrieved_pages": [
+      3,
+      4,
+      6,
+      7,
+      8
+    ],
+    "latency_s": 1.631545066833496,
+    "prompt_tokens": 782,
+    "completion_tokens": 2,
+    "cost_usd": 0.0,
+    "context_chars": 3314,
+    "raw": {
+      "top_k": 5,
+      "sources": [
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 7,
+          "similarity": 0.714,
+          "preview": "b'7. Document retrieval and traceability The evidence service attaches a source page identifier to each retrieved passage. The agent may cite supporting materia"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 3,
+          "similarity": 0.5504,
+          "preview": "b'3. Model routing and fallback The local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback is invoked only after t"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 4,
+          "similarity": 0.5191,
+          "preview": "b'4. Deployment and rollback For release promotion, a canary receives ten percent of traffic before wider rollout. The deployment automation rolls back the cana"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 6,
+          "similarity": 0.5168,
+          "preview": "b'6. Approval and access boundaries A generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be pu"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 8,
+          "similarity": 0.5114,
+          "preview": "b'8. Incident triage and status reporting For an incident whose confidence is below the review threshold, the investigation report status is NEEDS_REVIEW. A suc"
+        }
+      ],
+      "retrieval_s": 0.11458516120910645
+    }
+  },
+  "elapsed_s": 1.658016542030964
+}

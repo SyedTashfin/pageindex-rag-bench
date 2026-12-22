@@ -1,0 +1,66 @@
+{
+  "system": "pgvector",
+  "stage": "answer",
+  "id": "Q06",
+  "status": "answer",
+  "pages": [
+    2,
+    4,
+    5,
+    6,
+    8
+  ],
+  "response": "Quality Reviewer",
+  "answer": {
+    "response": "Quality Reviewer",
+    "retrieved_pages": [
+      2,
+      4,
+      5,
+      6,
+      8
+    ],
+    "latency_s": 1.5135550498962402,
+    "prompt_tokens": 727,
+    "completion_tokens": 4,
+    "cost_usd": 0.0,
+    "context_chars": 3234,
+    "raw": {
+      "top_k": 5,
+      "sources": [
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 6,
+          "similarity": 0.7854,
+          "preview": "6. Approval and access boundaries A generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be publ"
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 8,
+          "similarity": 0.6205,
+          "preview": "8. Incident triage and status reporting For an incident whose confidence is below the review threshold, the investigation report status is NEEDS_REVIEW. A succe"
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 2,
+          "similarity": 0.537,
+          "preview": "2. On-call response and escalation Severity P1 is used when the public service cannot process requests. Investigators must acknowledge a P1 within two minutes. "
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 5,
+          "similarity": 0.5224,
+          "preview": "5. Data retention and deletion The routine incident evidence store retains investigation artefacts for 21 days. Security audit events are retained for 180 days."
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 4,
+          "similarity": 0.5194,
+          "preview": "4. Deployment and rollback For release promotion, a canary receives ten percent of traffic before wider rollout. The deployment automation rolls back the canary"
+        }
+      ],
+      "retrieval_s": 0.07824206352233887
+    }
+  },
+  "elapsed_s": 1.558269749977626
+}

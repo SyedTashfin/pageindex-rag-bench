@@ -1,0 +1,66 @@
+{
+  "system": "pgvector",
+  "stage": "answer",
+  "id": "Q04",
+  "status": "answer",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "response": "2.5 percent for four consecutive minutes.",
+  "answer": {
+    "response": "2.5 percent for four consecutive minutes.",
+    "retrieved_pages": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "latency_s": 1.8963911533355713,
+    "prompt_tokens": 825,
+    "completion_tokens": 10,
+    "cost_usd": 0.0,
+    "context_chars": 3461,
+    "raw": {
+      "top_k": 5,
+      "sources": [
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 4,
+          "similarity": 0.8249,
+          "preview": "b'4. Deployment and rollback For release promotion, a canary receives ten percent of traffic before wider rollout. The deployment automation rolls back the cana"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 2,
+          "similarity": 0.6081,
+          "preview": "b'2. On-call response and escalation Severity P1 is used when the public service cannot process requests. Investigators must acknowledge a P1 within two minutes"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 1,
+          "similarity": 0.6068,
+          "preview": "b'1. Service catalogue and work queues The Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The production queue is c"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 3,
+          "similarity": 0.592,
+          "preview": "b'3. Model routing and fallback The local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback is invoked only after t"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 6,
+          "similarity": 0.5892,
+          "preview": "b'6. Approval and access boundaries A generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be pu"
+        }
+      ],
+      "retrieval_s": 0.11123824119567871
+    }
+  },
+  "elapsed_s": 1.94325262500206
+}

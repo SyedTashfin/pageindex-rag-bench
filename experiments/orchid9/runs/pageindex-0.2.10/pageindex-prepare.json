@@ -1,0 +1,12 @@
+{
+  "system": "pageindex",
+  "stage": "prepare",
+  "id": null,
+  "status": "prepared",
+  "pages": [],
+  "document": {
+    "doc_id": "pi-80f187e73e77498887529d7200c50407",
+    "name": "doc1.pdf"
+  },
+  "elapsed_s": 15.50455516699003
+}

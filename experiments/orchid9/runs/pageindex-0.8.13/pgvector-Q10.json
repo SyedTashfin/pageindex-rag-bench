@@ -1,0 +1,66 @@
+{
+  "system": "pgvector",
+  "stage": "answer",
+  "id": "Q10",
+  "status": "answer",
+  "pages": [
+    1,
+    2,
+    3,
+    6,
+    8
+  ],
+  "response": "No information provided",
+  "answer": {
+    "response": "No information provided",
+    "retrieved_pages": [
+      1,
+      2,
+      3,
+      6,
+      8
+    ],
+    "latency_s": 1.8527967929840088,
+    "prompt_tokens": 827,
+    "completion_tokens": 4,
+    "cost_usd": 0.0,
+    "context_chars": 3528,
+    "raw": {
+      "top_k": 5,
+      "sources": [
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 8,
+          "similarity": 0.4815,
+          "preview": "b'8. Incident triage and status reporting For an incident whose confidence is below the review threshold, the investigation report status is NEEDS_REVIEW. A suc"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 6,
+          "similarity": 0.4714,
+          "preview": "b'6. Approval and access boundaries A generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be pu"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 1,
+          "similarity": 0.4645,
+          "preview": "b'1. Service catalogue and work queues The Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The production queue is c"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 3,
+          "similarity": 0.4586,
+          "preview": "b'3. Model routing and fallback The local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback is invoked only after t"
+        },
+        {
+          "doc_id": "b'orchid-playbook.pdf'",
+          "page": 2,
+          "similarity": 0.4398,
+          "preview": "b'2. On-call response and escalation Severity P1 is used when the public service cannot process requests. Investigators must acknowledge a P1 within two minutes"
+        }
+      ],
+      "retrieval_s": 0.12473893165588379
+    }
+  },
+  "elapsed_s": 1.900179082993418
+}

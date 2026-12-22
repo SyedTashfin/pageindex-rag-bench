@@ -1,0 +1,88 @@
+[
+  {
+    "id": "Q01",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "For failed delivery, how many retries are allowed after the original production attempt?",
+    "reference": "3 retries",
+    "evidence_pages": [
+      1
+    ]
+  },
+  {
+    "id": "Q02",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "After how many minutes without acknowledgement does a P1 escalate to the secondary on-call?",
+    "reference": "7 minutes",
+    "evidence_pages": [
+      2
+    ]
+  },
+  {
+    "id": "Q03",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "Which model is invoked as fallback if the normal model returns a transport error?",
+    "reference": "Cedar-2",
+    "evidence_pages": [
+      3
+    ]
+  },
+  {
+    "id": "Q04",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "What HTTP error-rate threshold triggers automatic canary rollback, and for how long must it be exceeded?",
+    "reference": "2.5 percent for four consecutive minutes",
+    "evidence_pages": [
+      4
+    ]
+  },
+  {
+    "id": "Q05",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "How long are security audit events retained?",
+    "reference": "180 days",
+    "evidence_pages": [
+      5
+    ]
+  },
+  {
+    "id": "Q06",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "Which role must approve an investigation before dashboard publication?",
+    "reference": "Quality Reviewer",
+    "evidence_pages": [
+      6
+    ]
+  },
+  {
+    "id": "Q07",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "What is the staging demo's retrieval budget per question?",
+    "reference": "5 passages",
+    "evidence_pages": [
+      7
+    ]
+  },
+  {
+    "id": "Q08",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "What status is used when confidence is below the review threshold?",
+    "reference": "NEEDS_REVIEW",
+    "evidence_pages": [
+      8
+    ]
+  },
+  {
+    "id": "Q09",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "What is the encryption-key rotation interval for the evidence service?",
+    "reference": null,
+    "evidence_pages": []
+  },
+  {
+    "id": "Q10",
+    "doc_id": "orchid-playbook.pdf",
+    "question": "What is the street address of the Orchid-9 team's office?",
+    "reference": null,
+    "evidence_pages": []
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "system": "pageindex",
+  "stage": "prepare",
+  "id": null,
+  "status": "prepared",
+  "pages": [],
+  "document": {
+    "doc_id": "pi-15191d6e4a1d48119f92dcb8092a3a1c",
+    "name": "doc1.pdf",
+    "usage": {
+      "prompt_tokens": 1310,
+      "completion_tokens": 42,
+      "total_tokens": 1352,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "elapsed_s": 6.405057083989959
+}

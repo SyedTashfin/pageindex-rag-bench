@@ -1,0 +1,16 @@
+{
+  "system": "pgvector",
+  "stage": "prepare",
+  "id": null,
+  "status": "prepared",
+  "pages": [],
+  "documents": [
+    {
+      "doc_id": "b'orchid-playbook.pdf'",
+      "chunks": 8,
+      "first_page": 1,
+      "last_page": 8
+    }
+  ],
+  "elapsed_s": 6.691785540955607
+}

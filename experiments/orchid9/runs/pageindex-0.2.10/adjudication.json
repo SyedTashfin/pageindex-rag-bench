@@ -1,0 +1,26 @@
+{
+  "pgvector": {
+    "Q01": "correct_factual",
+    "Q02": "correct_factual",
+    "Q03": "correct_factual",
+    "Q04": "correct_factual",
+    "Q05": "correct_factual",
+    "Q06": "correct_factual",
+    "Q07": "correct_factual",
+    "Q08": "correct_factual",
+    "Q09": "ambiguous_abstention",
+    "Q10": "correct_abstention"
+  },
+  "pageindex": {
+    "Q01": "turn_budget",
+    "Q02": "tool_error_envelope",
+    "Q03": "tool_envelope",
+    "Q04": "tool_error_envelope",
+    "Q05": "tool_envelope",
+    "Q06": "tool_error_envelope",
+    "Q07": "turn_budget",
+    "Q08": "tool_error_envelope",
+    "Q09": "tool_error_envelope",
+    "Q10": "turn_budget"
+  }
+}

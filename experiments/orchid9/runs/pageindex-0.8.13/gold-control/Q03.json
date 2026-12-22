@@ -1,0 +1,36 @@
+{
+  "id": "Q03",
+  "system": "pageindex_oracle",
+  "status": "answer",
+  "pages": [
+    3
+  ],
+  "arguments": {
+    "doc_name": "doc1.pdf",
+    "pages": "3"
+  },
+  "tool_output": {
+    "success": true,
+    "doc_name": "doc1.pdf",
+    "total_pages": 8,
+    "requested_pages": "3",
+    "returned_pages": "3",
+    "content": [
+      {
+        "page": 3,
+        "text": "3. Model routing and fallback\nThe local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback\nis invoked only after the primary model returns a transport error or a malformed structured response.\nThe generation service enforces an input budget of 1800 tokens per call; the output budget is 240\ntokens. Unused output budget cannot enlarge the input budget. The offline test stub uses a lower limit\nof 120 tokens.\nThe caller records the selected model alias and validation status. An unvalidated answer must not be\nused to execute a remediation.\nFictional benchmark fixture  no real company or private data\n3\n"
+      }
+    ],
+    "next_steps": {
+      "summary": "Successfully retrieved content for 1 page.",
+      "options": [
+        "Use get_document_structure() to understand document organization",
+        "Request additional pages as needed"
+      ]
+    }
+  },
+  "tool_error": false,
+  "response": "Cedar-2",
+  "finish_reason": "stop",
+  "elapsed_s": 0.5011592910159379
+}

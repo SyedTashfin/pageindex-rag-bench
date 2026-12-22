@@ -1,0 +1,66 @@
+{
+  "system": "pgvector",
+  "stage": "answer",
+  "id": "Q10",
+  "status": "answer",
+  "pages": [
+    1,
+    2,
+    3,
+    6,
+    8
+  ],
+  "response": "No information provided about the street address of the Orchid-9 team's office.",
+  "answer": {
+    "response": "No information provided about the street address of the Orchid-9 team's office.",
+    "retrieved_pages": [
+      1,
+      2,
+      3,
+      6,
+      8
+    ],
+    "latency_s": 1.8910419940948486,
+    "prompt_tokens": 782,
+    "completion_tokens": 18,
+    "cost_usd": 0.0,
+    "context_chars": 3458,
+    "raw": {
+      "top_k": 5,
+      "sources": [
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 8,
+          "similarity": 0.4815,
+          "preview": "8. Incident triage and status reporting For an incident whose confidence is below the review threshold, the investigation report status is NEEDS_REVIEW. A succe"
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 6,
+          "similarity": 0.4714,
+          "preview": "6. Approval and access boundaries A generated investigation is initially a draft. The Quality Reviewer role must approve the investigation before it can be publ"
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 1,
+          "similarity": 0.4645,
+          "preview": "1. Service catalogue and work queues The Orchid-9 fictional incident assistant reads service events from a dedicated internal queue. The production queue is cal"
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 3,
+          "similarity": 0.4586,
+          "preview": "3. Model routing and fallback The local model alias for routine investigations is Raven-3. Cedar-2 is the fallback model; the fallback is invoked only after the"
+        },
+        {
+          "doc_id": "orchid-playbook.pdf",
+          "page": 2,
+          "similarity": 0.4398,
+          "preview": "2. On-call response and escalation Severity P1 is used when the public service cannot process requests. Investigators must acknowledge a P1 within two minutes. "
+        }
+      ],
+      "retrieval_s": 0.09556794166564941
+    }
+  },
+  "elapsed_s": 1.9393156670266762
+}
