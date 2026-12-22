@@ -32,6 +32,21 @@ jobs:
       - name: Scoring and adapter tests
         run: .venv/bin/python -m pytest tests -q
 
+      - name: Synthetic pilot evidence integrity
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path('experiments/orchid9')
+          expected = {
+              'questions.json': '19b5e952ef6e4d7d80113abe39dbbffc2579cd5419e1c4ba5b65aab62396a6a2',
+              'documents/orchid-playbook.pdf': '10a72dd140f2b10d77891352d38d790bbe63b5972bc7ed522e44d088088d711b',
+          }
+          for name, digest in expected.items():
+              assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
+          PY
+          python3 experiments/orchid9/summarize.py
+
   manifest:
     runs-on: ubuntu-latest
     steps:

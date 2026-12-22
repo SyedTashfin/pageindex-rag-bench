@@ -49,7 +49,7 @@ Providing the *known* evidence page through the same current SDK's real page too
 - [Version replication protocol](FOLLOWUP_PROTOCOL.md) and [oracle-control protocol](GOLD_CONTROL_PROTOCOL.md).
 - [Historical raw records and adjudication](runs/pageindex-0.2.10/) and [new-stack raw records, adjudication and oracle traces](runs/pageindex-0.8.13/).
 - [Historical report](runs/pageindex-0.2.10/report.md).
-- Run `python experiments/orchid9/summarize.py` from the repository root to regenerate the counts and medians from preserved raw JSON and explicit case-level judgments. It checks every scheduled question has a judgment and matching raw record. Judgments were manually reviewed against the predeclared rubric, not assigned by an LLM-as-judge score.
+- Run `python experiments/orchid9/summarize.py` from the repository root to regenerate the counts and medians from preserved raw JSON and explicit case-level judgments. It checks every scheduled question has a judgment and matching raw record. Judgments were manually reviewed against the predeclared rubric, not assigned by an LLM-as-judge score. The original captured driver source is in commit `64179f4`; the current source was formatted to pass repository lint after the runs, without changing settings, questions or results. CI checks the frozen fixture hashes and regenerates the summary.
 
 ## Reproduce
 
