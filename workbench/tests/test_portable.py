@@ -262,3 +262,36 @@ def test_invalid_oversized_and_noncanonical_public_builds_fail_before_writing(tm
         text=True,
     )
     assert cli.returncode == 2 and not (tmp_path / "cli-output").exists()
+
+
+def test_native_ragas_import_review_in_browser(tmp_path, browser):
+    example = REPO / "integration/examples/ragas"
+    bundle = tmp_path / "imported.json"
+    imported = subprocess.run([
+        sys.executable, "-m", "integration.import_ragas",
+        "--baseline", str(example / "baseline.jsonl"),
+        "--candidate", str(example / "candidate.jsonl"),
+        "--pages", str(example / "handbook.txt"), "--output", str(bundle), "--exact-match",
+    ], cwd=REPO, capture_output=True, text=True)
+    assert imported.returncode == 0, imported.stderr
+    output = tmp_path / "review"
+    build(output, bundle, portable=True)
+    server, thread, url = serve(output)
+    try:
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        external, errors = guard(page, url)
+        page.goto(url)
+        page.get_by_role("heading", name="Producer-adjudicated incorrect answer.").wait_for()
+        assert "How long" in page.get_by_role("heading", level=1).inner_text()
+        assert page.locator(".answer-output").nth(0).text_content() == "7 days"
+        assert page.locator(".answer-output").nth(1).text_content() == "14 days"
+        page.locator("[data-tab=evidence]").click()
+        assert "keep reports for 7 days" in page.locator(".page-document").inner_text()
+        page.locator("[data-tab=record]").click()
+        assert "Exact string equality" in page.locator("#inspector-content").inner_text()
+        assert not external and not errors
+        page.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)

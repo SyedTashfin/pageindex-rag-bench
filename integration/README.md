@@ -28,6 +28,74 @@ The two runtime dependencies are the official [MCP Python SDK](https://github.co
 install PageIndex, Ollama or PostgreSQL. There are no API keys or model calls. Dependencies
 need network access once to install; the reviewer functions offline afterward.
 
+## Import a Ragas evaluation dataset
+
+If you already record page-level retrieval in Ragas, there is no need to hand-author the
+evidence schema. This narrow importer reads actual
+[Ragas 0.4.1 `SingleTurnSample` JSONL exports](https://docs.ragas.io/en/v0.4.1/references/evaluation_schema/)
+from `EvaluationDataset.to_jsonl(path)`. It supplements Ragas' own evaluation tools with
+offline page/answer inspection, case-level provenance and a read-only MCP interface;
+it does not replace Ragas scoring or claim a new regression-gating method.
+
+Start with these native-exported **synthetic** fixtures (no model ran). The candidate
+retains the right page but answers 14 rather than 7 days on Q001; on Q002 it loses the
+annotated page and answers incorrectly.
+
+```bash
+.venv-evidence/bin/python -m integration.import_ragas \
+  --baseline integration/examples/ragas/baseline.jsonl \
+  --candidate integration/examples/ragas/candidate.jsonl \
+  --pages integration/examples/ragas/handbook.txt \
+  --output /tmp/ragas-review.json --exact-match
+.venv-evidence/bin/python -m integration.report \
+  --bundle /tmp/ragas-review.json --baseline baseline --candidate candidate
+# Expected exit 2: review_observed_regression; Q001 and Q002 correctness losses,
+# Q002 gold-page loss. This is a review decision, not a deployment authorization.
+.venv-evidence/bin/python workbench/build.py --portable \
+  --bundle /tmp/ragas-review.json --output /tmp/ragas-browser
+.venv-evidence/bin/python -m http.server 8001 --bind 127.0.0.1 --directory /tmp/ragas-browser
+```
+
+Open [the local viewer](http://127.0.0.1:8001/) and inspect Q001 and Q002. Or configure
+the read-only MCP server below with `--bundle /tmp/ragas-review.json` and ask
+`regression_report(baseline_id="baseline", candidate_id="candidate")`.
+The importer itself requires **no Ragas installation, API, model, or network**. It uses
+the existing evidence validator and the standard library.
+
+### Input contract — not arbitrary Ragas datasets
+
+- Exactly seven fields per row: `user_input`, `response`, `reference`,
+  `retrieved_contexts`, `retrieved_context_ids`, `reference_contexts`,
+  `reference_context_ids`. Optional additional Ragas fields are not supported;
+  export the seven supported fields as a single-turn dataset.
+- Supply the original UTF-8 document text: one page or form-feed-delimited pages
+  (for example default `pdftotext document.pdf handbook.txt`, not `-nopgbrk`).
+  Every context ID must be an actual 1-based integer page number and each paired
+  context text must match that whole page after whitespace normalization.
+  Chunk IDs, snippets, multiple documents and inferred page mappings are rejected.
+- Questions are unique, paired by exact `user_input` independent of row order, with
+  the same nonblank reference answer and nonempty set of reference pages. Missing
+  or null response is rejected; an explicit empty response is a recorded failure.
+- `--exact-match` is mandatory opt-in to a **literal, case/whitespace-sensitive**
+  answer contract for short factual outputs. The evidence schema's correctness
+  labels describe equality only, not a Ragas score, semantic correctness or
+  grounding. Do not use this for paraphrasing, long-form judging or abstention.
+- Nothing infers model identity, execution timing, tool calls, causality or a
+  production system match. The same group scope describes the supplied comparison
+  format, not a verified experiment. Use the actual upstream experiment metadata
+  to decide whether comparison is valid.
+- Each input and final bundle is at most 2 MiB; maximum 256 questions and 512 pages.
+  Import verifies source texts, hashes the original file bytes and stores logical
+  role/basename provenance without absolute private paths; line numbers identify
+  the recorded answers. Invalid input returns exit 3 and leaves the target
+  untouched, including existing targets. Successful import returns 0. The output
+  is **local sensitive evidence**; do not upload it or serve it publicly.
+
+The fixture exports were generated with Ragas 0.4.1 in an isolated environment
+using `SingleTurnSample(...)` and `EvaluationDataset(samples=[...]).to_jsonl(...)`.
+The inputs are manually written questions, references and responses, not benchmark
+measurements. The native exporter preserved integer context IDs and row order.
+
 ## Review your own bundle in a browser (no MCP host required)
 
 The same evidence workbench can open another validated v1 snapshot on your own computer.

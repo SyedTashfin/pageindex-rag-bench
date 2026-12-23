@@ -30,6 +30,10 @@ a model. A [private local browser export](integration/README.md) opens a conform
 with the same mobile-friendly evidence UI, without publishing its contents. The real Orchid-9 agent versus handoff comparison instead returns
 `review_scope_mismatch` (different evaluation scope, not an equivalent release candidate).
 
+Already use Ragas? A [native Ragas JSONL importer](integration/README.md#import-a-ragas-evaluation-dataset)
+converts bounded, whole-page single-turn exact-output samples into local review
+artifacts with no Ragas runtime or model calls. This is not semantic grading.
+
 [Connect a local MCP client](integration/README.md#connect-a-local-ai-agent)
 or add the optional [RAG evidence review skill](integration/skills/rag-evidence-review/SKILL.md).
 The gate consumes producer-provided judgments, flags missing or regressing cases, and
