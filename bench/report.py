@@ -11,9 +11,11 @@ from __future__ import annotations
 
 import argparse
 import glob
-import json
 import os
 from typing import Any
+
+from . import metrics
+from .run import FINGERPRINT_VERSION, _digest, _read_json
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(REPO_ROOT, "results", "raw")
@@ -31,13 +33,117 @@ PUBLISHED = [
 ]
 
 
+def _safe_model(value: Any) -> str:
+    """Display model IDs, never a connection URL or arbitrary config object."""
+    if not isinstance(value, str) or "://" in value or "\n" in value or "\r" in value:
+        return "—"
+    return value.replace("|", "\\|").replace("`", "'")
+
+
+def _model_summary(config: Any) -> str:
+    if not isinstance(config, dict):
+        return "—"
+    parts = []
+    for key in ("chat_model", "index_model", "embed_model"):
+        if key in config:
+            parts.append(f"{key}: {_safe_model(config[key])}")
+    return "; ".join(parts) or "—"
+
+
+def _provenance(header: dict, recorded: int) -> tuple[str, str]:
+    fingerprint = header.get("fingerprint")
+    if not isinstance(fingerprint, dict):
+        return "Legacy (unverified)", "unverified"
+    spec = fingerprint.get("spec")
+    if (
+        fingerprint.get("version") != FINGERPRINT_VERSION
+        or not isinstance(spec, dict)
+        or fingerprint.get("sha256") != _digest({
+            "version": fingerprint["version"], "spec": spec,
+        })
+    ):
+        return "Invalid/unsupported fingerprint (unverified)", "unverified"
+    # This is recorded input scope, not a revalidation of historical source
+    # bytes or index state. The adapter-specific fingerprints may differ.
+    keys = ("case_ids", "documents", "annotation_sha256", "manifest_sha256", "judge")
+    if any(key not in spec for key in keys):
+        return "Incomplete fingerprint scope (unverified)", "unverified"
+    recorded_judge = spec["judge"]
+    judge_model = (
+        recorded_judge.get("model") if isinstance(recorded_judge, dict) else None
+    )
+    if (
+        header.get("system") != spec.get("system")
+        or header.get("set") != spec.get("set")
+        or header.get("config") != spec.get("config")
+        or header.get("judge_model") != judge_model
+        or (recorded_judge is not None and not isinstance(recorded_judge, dict))
+    ):
+        return "Fingerprint/header mismatch (unverified)", "unverified"
+    case_ids = spec["case_ids"]
+    if (
+        not isinstance(case_ids, list)
+        or len(case_ids) != header.get("n_questions")
+        or recorded > len(case_ids)
+    ):
+        return "Fingerprint scope/count mismatch (unverified)", "unverified"
+    config = spec.get("config")
+    chat = config.get("chat_model") if isinstance(config, dict) else None
+    if not isinstance(chat, str):
+        return "Fingerprint recorded (scope incomplete)", "unverified"
+    scope = {key: spec[key] for key in keys}
+    scope["recorded_case_ids"] = case_ids[:recorded]
+    scope["chat_model"] = chat
+    scope["endpoint_sha256"] = spec.get("endpoint_sha256")
+    # Model reasoning mode changes scope when recorded.
+    scope["think"] = config.get("think")
+    return "Fingerprint v1 recorded (not revalidated)", _digest(scope)[:12]
+
+
 def load_runs() -> list[dict]:
     runs = []
     for path in sorted(glob.glob(os.path.join(RAW_DIR, "*.json"))):
-        with open(path) as fh:
-            payload = json.load(fh)
-        payload["_path"] = os.path.relpath(path, REPO_ROOT)
-        runs.append(payload)
+        try:
+            payload, _ = _read_json(path)
+            header = payload["run"]
+            rows = payload["results"]
+            if not isinstance(header, dict) or not isinstance(rows, list):
+                raise ValueError("expected a run object and a results list")
+            if not isinstance(header.get("system"), str):
+                raise ValueError("missing system name")
+            observations = [metrics.QuestionResult(**row) for row in rows]
+            if any(
+                row.system != header["system"] or row.set_name != header.get("set")
+                for row in observations
+            ):
+                raise ValueError("observation system/set disagrees with run header")
+            # Do not trust a stale header summary. Partial checkpoints may have
+            # no summary at all, yet still contain measured, judgeable responses.
+            summary = metrics.summarize(observations)
+            intended = header.get("n_questions")
+            if type(intended) is not int or intended < 0:
+                intended = None
+                status = "Scope unverified"
+            elif len(rows) < intended:
+                status = "Partial"
+            elif len(rows) == intended:
+                status = "Complete"
+            else:
+                status = "Count mismatch (unverified)"
+            provenance, scope = _provenance(header, len(rows))
+        except (OSError, ValueError, TypeError, KeyError, OverflowError) as exc:
+            raise SystemExit(f"cannot report {path}: {exc}") from exc
+        runs.append({
+            **header,
+            "summary": summary,
+            "_path": os.path.relpath(path, REPO_ROOT),
+            "_intended": intended,
+            "_recorded": len(rows),
+            "_recorded_documents": len({row.doc_id for row in observations}),
+            "_status": status,
+            "_provenance": provenance,
+            "_scope": scope,
+        })
     return runs
 
 
@@ -77,18 +183,19 @@ def main(argv: list[str] | None = None) -> int:
         add("## Headline")
         add("")
         add(
-            "| System | Set | n | Accuracy | 95% CI | Retrieval hit rate | "
-            "p50 latency | p95 latency | Cost/question |"
+            "| System | Set | State | Recorded/intended | Scored | Accuracy | 95% CI | "
+            "Retrieval hit rate | p50 latency | p95 latency | Cost/question |"
         )
-        add("| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |")
+        add("| --- | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |")
         for run in runs:
             s = run.get("summary") or {}
             ci = s.get("accuracy_ci95")
             lat = s.get("latency") or {}
             cost = s.get("cost_usd") or {}
             add(
-                f"| `{run['system']}` | `{run.get('set')}` | {s.get('n_scored', 0)} "
-                f"| {fmt(s.get('accuracy'))} "
+                f"| `{run['system']}` | `{run.get('set')}` | {run['_status']} "
+                f"| {run['_recorded']}/{fmt(run['_intended'], 'd')} "
+                f"| {s['n_scored']} | {fmt(s.get('accuracy'))} "
                 f"| {'—' if not ci else f'{ci[0]:.3f}–{ci[1]:.3f}'} "
                 f"| {pct(s.get('retrieval_hit_rate'))} "
                 f"| {fmt(lat.get('p50_s'), '.2f')}s "
@@ -99,8 +206,9 @@ def main(argv: list[str] | None = None) -> int:
         add(
             "Accuracy is the fraction of scored questions the judge accepted. "
             "Retrieval hit rate is the fraction where at least one annotated evidence page "
-            "was actually retrieved — the metric that isolates retrieval from generation, "
-            "since the chat model and judge are identical across systems."
+            "was actually retrieved. These are descriptive outcomes, not a causal ranking. "
+            "Partial runs contain only the recorded observations. Compare only matching case, "
+            "corpus, judge, chat settings, and timing scope."
         )
         add("")
         add("## Run detail")
@@ -111,12 +219,17 @@ def main(argv: list[str] | None = None) -> int:
             add(f"### `{run['system']}` on `{run.get('set')}`")
             add("")
             add(f"- Raw output: `{run['_path']}`")
-            add(f"- Questions scored: {s.get('n_scored')} of {s.get('n_total')} "
+            add(f"- State: {run['_status']}; {run['_recorded']} recorded of "
+                f"{fmt(run['_intended'], 'd')} intended")
+            add(f"- Questions scored: {s.get('n_scored')} of {s.get('n_total')} recorded "
                 f"({s.get('n_errors')} error(s))")
-            add(f"- Documents: {run.get('n_documents')}")
-            add(f"- Judge model: `{run.get('judge_model')}` "
-                f"(identical across systems: {len({r.get('judge_model') for r in runs}) == 1})")
-            add(f"- Chat/index models: {json.dumps(run.get('config', {}))}")
+            add(f"- Resume provenance: {run['_provenance']}")
+            add(f"- Recorded comparison scope: {run['_scope']} "
+                "(matching scope is necessary, not proof of identical model weights or caches)")
+            add(f"- Documents recorded: {run['_recorded_documents']} of "
+                f"{run.get('n_documents', '—')} intended")
+            add(f"- Judge model: `{_safe_model(run.get('judge_model'))}`")
+            add(f"- Model settings: {_model_summary(run.get('config'))}")
             add(f"- Latency: p50 {fmt(lat.get('p50_s'), '.2f')}s, "
                 f"p95 {fmt(lat.get('p95_s'), '.2f')}s, mean {fmt(lat.get('mean_s'), '.2f')}s")
             tokens = s.get("tokens") or {}
@@ -157,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         "interval are not claimed as wins."
     )
 
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    os.makedirs(os.path.dirname(OUT_PATH) or ".", exist_ok=True)
     with open(OUT_PATH, "w") as fh:
         fh.write("\n".join(lines) + "\n")
     print(f"wrote {OUT_PATH} ({len(runs)} run(s))")
