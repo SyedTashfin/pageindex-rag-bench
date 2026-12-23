@@ -4,7 +4,7 @@ When a document agent retrieves the right page but returns no usable answer, an 
 
 **Measured on one original fictional eight-page playbook (10 questions):** PageIndex 0.8.13 answered **1/10** correctly; one post-hoc grounded synthesis call per question using the *same already-returned evidence*, via a changed native Ollama interface, achieved **6/10**. All six gold-hit factual cases were answered; both unanswerable cases still received ambiguous `None`, and the empty-context case guessed. Separate oracle-page control: **8/8 factual** (gold pages supplied, not discovered). Newer-stack pgvector baseline: **9/10**. These are descriptive observations, not causal proof or a ranking across real-world documents. The 34-document corpus remains unscored by this study.
 
-**[Evidence workbench and CLI guide](experiments/orchid9/diagnosis/README.md) · [Historical methodology](experiments/orchid9/README.md) · [Post-hoc intervention protocol](experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) · [Raw handoff records and judgments](experiments/orchid9/diagnosis/handoff-run/)**
+**[Open the interactive evidence workbench](https://syedtashfin.github.io/pageindex-rag-bench/) · [Evidence workbench and CLI guide](experiments/orchid9/diagnosis/README.md) · [Historical methodology](experiments/orchid9/README.md) · [Post-hoc intervention protocol](experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) · [Raw handoff records and judgments](experiments/orchid9/diagnosis/handoff-run/)**
 
 ### Inspect the evidence offline
 
