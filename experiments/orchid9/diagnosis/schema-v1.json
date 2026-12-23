@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Orchid-9 failure diagnosis evidence bundle v1",
+  "type": "object",
+  "required": ["schema_version", "dataset", "questions", "pages", "groups", "observations", "comparisons", "limitations"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "dataset": {
+      "type": "object",
+      "required": ["id", "title", "document_path", "document_sha256", "page_count", "question_count", "answerable_count", "questions_source"],
+      "properties": {
+        "id": {"const": "orchid9"}, "title": {"type": "string"}, "document_path": {"type": "string"},
+        "document_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "page_count": {"const": 8},
+        "question_count": {"const": 10}, "answerable_count": {"const": 8}, "questions_source": {"$ref": "#/$defs/source"}
+      }
+    },
+    "questions": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"type": "object", "required": ["id", "question", "reference", "evidence_pages", "answerable"], "properties": {"id": {"$ref": "#/$defs/qid"}, "question": {"type": "string"}, "reference": {"type": ["string", "null"]}, "evidence_pages": {"$ref": "#/$defs/pages"}, "answerable": {"type": "boolean"}}}},
+    "pages": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"type": "object", "required": ["number", "text", "source"], "properties": {"number": {"type": "integer", "minimum": 1, "maximum": 8}, "text": {"type": "string"}, "source": {"$ref": "#/$defs/source"}}}},
+    "groups": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"$ref": "#/$defs/group"}},
+    "observations": {"type": "array", "minItems": 58, "maxItems": 58, "items": {"$ref": "#/$defs/observation"}},
+    "comparisons": {"type": "array", "minItems": 10, "maxItems": 10, "items": {"type": "object", "required": ["question_id", "old_id", "new_id", "oracle_id", "handoff_id", "changes"], "properties": {"question_id": {"$ref": "#/$defs/qid"}, "old_id": {"type": "string"}, "new_id": {"type": "string"}, "oracle_id": {"type": ["string", "null"]}, "handoff_id": {"type": "string"}, "changes": {"type": "array", "items": {"type": "string"}}}}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
+  "$defs": {
+    "source": {"type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": {"path": {"type": "string", "pattern": "^experiments/orchid9/"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+    "qid": {"type": "string", "pattern": "^Q(0[1-9]|10)$"},
+    "pages": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 8}},
+    "group": {"type": "object", "required": ["id", "label", "version", "system", "mode", "summary", "requirements_source"], "properties": {
+      "id": {"type": "string"}, "label": {"type": "string"}, "version": {"enum": ["0.2.10", "0.8.13"]}, "system": {"enum": ["pgvector", "pageindex", "pageindex_oracle", "pageindex_handoff"]}, "mode": {"enum": ["standard", "oracle", "handoff"]},
+      "summary": {"type": "object", "required": ["trials", "correct", "factual_correct", "factual_total", "abstention_correct", "unanswerable_total", "gold_page_hits", "gold_page_total", "final_outputs", "median_elapsed_s", "tool_calls", "tool_errors", "doc_name_calls", "incorrect_doc_name_calls"], "properties": {"median_elapsed_s": {"type": ["number", "null"], "minimum": 0}}, "additionalProperties": {"type": "integer", "minimum": 0}},
+      "requirements_source": {"anyOf": [{"$ref": "#/$defs/source"}, {"type": "null"}]}
+    }},
+    "observation": {"type": "object", "required": ["id", "group_id", "question_id", "raw_status", "adjudication", "answer_shape", "correct", "reference_pages", "retrieved_pages", "gold_page_hit", "elapsed_s", "response", "error", "tool_events", "retrieval_sources", "flags", "source", "judgment_source"], "properties": {
+      "id": {"type": "string"}, "group_id": {"type": "string"}, "question_id": {"$ref": "#/$defs/qid"},
+      "raw_status": {"type": "string"}, "adjudication": {"type": "string"}, "answer_shape": {"type": "string"}, "correct": {"type": "boolean"},
+      "reference_pages": {"$ref": "#/$defs/pages"}, "retrieved_pages": {"$ref": "#/$defs/pages"}, "gold_page_hit": {"type": ["boolean", "null"]}, "elapsed_s": {"type": ["number", "null"], "minimum": 0}, "response": {"type": ["string", "null"]}, "error": {"type": ["string", "null"]},
+      "tool_events": {"type": "array", "items": {"type": "object", "required": ["index", "name", "arguments", "is_error", "returned_pages", "output"], "properties": {"index": {"type": "integer", "minimum": 1}, "name": {"type": "string"}, "arguments": {"type": "object"}, "is_error": {"type": "boolean"}, "returned_pages": {"$ref": "#/$defs/pages"}, "output": {"type": "object"}}}},
+      "retrieval_sources": {"type": "array"}, "flags": {"type": "array", "items": {"type": "object", "required": ["code", "message"], "properties": {"code": {"type": "string"}, "message": {"type": "string"}}}}, "source": {"$ref": "#/$defs/source"}, "judgment_source": {"$ref": "#/$defs/source"}, "source_agent": {"$ref": "#/$defs/source"}, "judgment_reason": {"type": "string"}, "preflight": {"type": "object", "required": ["action", "pages", "message"], "properties": {"action": {"enum": ["allow_synthesis", "block_generation"]}, "pages": {"$ref": "#/$defs/pages"}, "message": {"type": "string"}}}
+    }}
+  }
+}

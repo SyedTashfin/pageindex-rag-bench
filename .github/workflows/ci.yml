@@ -24,7 +24,7 @@ jobs:
         # install stays small and the suite stays fast and offline-capable.
         run: |
           uv venv --python 3.12
-          uv pip install --python .venv/bin/python pytest numpy pgvector ruff
+          uv pip install --python .venv/bin/python pytest numpy pgvector ruff jsonschema
 
       - name: Lint
         run: .venv/bin/ruff check .
@@ -46,6 +46,7 @@ jobs:
               assert hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, name
           PY
           python3 experiments/orchid9/summarize.py
+          python3 experiments/orchid9/diagnosis/build_bundle.py --check
 
   manifest:
     runs-on: ubuntu-latest

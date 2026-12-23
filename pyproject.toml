@@ -28,7 +28,7 @@ demo = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
 ]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = ["pytest>=8.0", "ruff>=0.6", "jsonschema>=4.23"]
 
 [project.scripts]
 pi-bench = "bench.run:main"

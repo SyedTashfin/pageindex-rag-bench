@@ -1,0 +1,47 @@
+{
+  "id": "Q08",
+  "system": "pageindex_handoff",
+  "status": "answer",
+  "source_agent": {
+    "path": "experiments/orchid9/runs/pageindex-0.8.13/pageindex-Q08.json",
+    "sha256": "acce087d777c865e6757f5dd10f331ecc4648cb46e2c6309e867562805a7ae9d"
+  },
+  "protocol_sha256": "e95668c749b98b9542b7793dae0b13d4f5760a5cf56362d0774771a072f29d8d",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "pages": [],
+  "request": {
+    "model": "qwen2.5:3b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the question using only the context below.\n\nThe context is an excerpt from a longer document. Some answers are a single value, a name, or a short phrase. If the context does not contain the answer, say so plainly rather than guessing.\n\nGive the answer only — no preamble, no restating the question.\n\nContext:\n\n\nQuestion: What status is used when confidence is below the review threshold?\n\nAnswer:"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "num_predict": 160
+    }
+  },
+  "response": "Rejected",
+  "error": null,
+  "finish_reason": "stop",
+  "native_response": {
+    "model": "qwen2.5:3b-instruct",
+    "created_at": "2026-12-23T20:53:03.520135Z",
+    "message": {
+      "role": "assistant",
+      "content": "Rejected"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 102811750,
+    "load_duration": 922083,
+    "prompt_eval_count": 111,
+    "prompt_eval_cached_count": 89,
+    "prompt_eval_duration": 79617000,
+    "eval_count": 2,
+    "eval_duration": 20309000
+  },
+  "elapsed_s": 0.16542283300000005
+}

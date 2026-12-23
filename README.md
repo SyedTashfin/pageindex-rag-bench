@@ -1,6 +1,27 @@
-# pageindex-rag-bench
+# PageIndex RAG Bench — Failure diagnosis workbench
 
-An evaluation harness that measures whether **vectorless, reasoning-based retrieval** actually
+When a document agent retrieves the right page but returns no usable answer, an AI engineer needs to know whether to fix retrieval, tool orchestration, the synthesis step or abstention. **This workbench makes the recorded failure inspectable, not just a score.** Compare per-question responses, source-page provenance, tool arguments/errors and manual judgments across frozen configurations, then inspect a bounded intervention on exactly the pages the agent already returned.
+
+**Measured on one original fictional eight-page playbook (10 questions):** PageIndex 0.8.13 answered **1/10** correctly; one post-hoc grounded synthesis call per question using the *same already-returned evidence*, via a changed native Ollama interface, achieved **6/10**. All six gold-hit factual cases were answered; both unanswerable cases still received ambiguous `None`, and the empty-context case guessed. Separate oracle-page control: **8/8 factual** (gold pages supplied, not discovered). Newer-stack pgvector baseline: **9/10**. These are descriptive observations, not causal proof or a ranking across real-world documents. The 34-document corpus remains unscored by this study.
+
+**[Evidence workbench and CLI guide](experiments/orchid9/diagnosis/README.md) · [Historical methodology](experiments/orchid9/README.md) · [Post-hoc intervention protocol](experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) · [Raw handoff records and judgments](experiments/orchid9/diagnosis/handoff-run/)**
+
+### Inspect the evidence offline
+
+```bash
+# No model, database or API call required.
+python3 experiments/orchid9/diagnosis/build_bundle.py --check
+python3 experiments/orchid9/diagnosis/build_bundle.py --preflight Q08
+# Render the browser workbench from the verified bundle.
+python3 workbench/build.py --output /tmp/pageindex-workbench
+python3 -m http.server 8001 --directory /tmp/pageindex-workbench
+```
+
+Open `http://127.0.0.1:8001/`. The versioned [evidence bundle](experiments/orchid9/diagnosis/evidence-v1.json) contains 58 observed records: 40 original standard attempts, eight oracle controls and ten post-hoc handoff attempts. Its [JSON schema](experiments/orchid9/diagnosis/schema-v1.json), source hashes, deterministic flags, exact responses and case judgments are reproducible without rerunning inference.
+
+## Full research harness (separate larger-corpus goal)
+
+The underlying evaluation harness is designed to test whether **vectorless, reasoning-based retrieval** actually
 beats ordinary **vector RAG** on long professional documents — using the same documents, the same
 chat model, and the same judge for both.
 

@@ -1,0 +1,49 @@
+{
+  "id": "Q07",
+  "system": "pageindex_handoff",
+  "status": "answer",
+  "source_agent": {
+    "path": "experiments/orchid9/runs/pageindex-0.8.13/pageindex-Q07.json",
+    "sha256": "72ccf205ca1731efdc08ba4d91c2ee312494222e80c2ec2c2306a1297ebfd51d"
+  },
+  "protocol_sha256": "e95668c749b98b9542b7793dae0b13d4f5760a5cf56362d0774771a072f29d8d",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "pages": [
+    7
+  ],
+  "request": {
+    "model": "qwen2.5:3b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the question using only the context below.\n\nThe context is an excerpt from a longer document. Some answers are a single value, a name, or a short phrase. If the context does not contain the answer, say so plainly rather than guessing.\n\nGive the answer only — no preamble, no restating the question.\n\nContext:\n7. Document retrieval and traceability\nThe evidence service attaches a source page identifier to each retrieved passage. The agent may cite\nsupporting material, but the absence of citations should cause the reviewer to flag the answer for\nverification.\nFor the staging demo, an index contains only synthetic data. The demo retrieval budget is five\npassages per question. A passage with an unavailable document reference is discarded before\ngeneration.\nThe retrieval budget is not the model token budget. Changing the number of passages may affect\nlatency and answer coverage.\nFictional benchmark fixture  no real company or private data\n7\n\n\nQuestion: What is the staging demo's retrieval budget per question?\n\nAnswer:"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "num_predict": 160
+    }
+  },
+  "response": "5",
+  "error": null,
+  "finish_reason": "stop",
+  "native_response": {
+    "model": "qwen2.5:3b-instruct",
+    "created_at": "2026-12-23T20:53:03.344987Z",
+    "message": {
+      "role": "assistant",
+      "content": "5"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 176342666,
+    "load_duration": 881208,
+    "prompt_eval_count": 234,
+    "prompt_eval_cached_count": 90,
+    "prompt_eval_duration": 154687000,
+    "eval_count": 2,
+    "eval_duration": 18560000
+  },
+  "elapsed_s": 0.24828150000000004
+}

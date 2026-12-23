@@ -43,6 +43,21 @@ Providing the *known* evidence page through the same current SDK's real page too
 - "None" on an unanswerable key-rotation question fails the explicit-abstention rule; it could assert no rotation rather than say the evidence is absent.
 - The oracle control separates page access/answer generation from autonomous orchestration. It is not a third competing retriever.
 
+## Post-hoc retrieved-page handoff, 23 December 2026
+
+The 48 historical observations above remain unchanged. A separately predeclared ten-case intervention passed only the newer agent's actual successful returned page text to the original grounded prompt, retaining first-encounter order and deduplicating repeated pages. It used the exact installed Qwen 3B model digest, native local Ollama chat, temperature 0, 160-token cap and one call per question; no new retrieval, gold page lookup, retries or paid inference. The call interface and context format differ from the original autonomous agent.
+
+| Configuration | Strict correct | Factual correct | Explicit abstention | Gold-page provenance |
+|---|---:|---:|---:|---|
+| Newer historical agent | 1/10 | 1/8 | 0/2 | 6/8 encountered |
+| Retrieved-page handoff | 6/10 | 6/8 | 0/2 | Same 6/8 inherited, not newly retrieved |
+| Oracle control | 8/8 | 8/8 | N/A | 8/8 supplied |
+| Newer pgvector baseline | 9/10 | 8/8 | 1/2 | 8/8 context pages |
+
+All six factual cases where the agent had already returned the annotated page were answered correctly by the post-hoc step. Q03 lacked its gold page and answered incorrectly; Q08 had no returned pages yet guessed `Rejected` (incorrect). Q09 and Q10 both answered `None`, which is ambiguous under the original strict abstention rubric. The later offline empty-context preflight would block Q08 generation; it was **not part of** the measured intervention, and the score is still 6/10. It does not evaluate whether nonempty context is relevant.
+
+See the [predeclared protocol](diagnosis/HANDOFF_PROTOCOL.md), [raw run and case judgments](diagnosis/handoff-run/), and [failure diagnosis workbench](diagnosis/README.md). These observations support testing a simpler handoff path on this fixture, not proof of a single failure cause or a general improvement claim. No result was regenerated or rewritten.
+
 ## Inspect the evidence
 
 - [Frozen questions](questions.json), [synthetic PDF](documents/orchid-playbook.pdf), and [initial protocol](PROTOCOL.md).

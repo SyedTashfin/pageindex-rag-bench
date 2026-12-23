@@ -1,0 +1,52 @@
+{
+  "id": "Q05",
+  "system": "pageindex_handoff",
+  "status": "answer",
+  "source_agent": {
+    "path": "experiments/orchid9/runs/pageindex-0.8.13/pageindex-Q05.json",
+    "sha256": "dcd99a31c12f12e2422836d9dc867d3818db9c25fc2b3c561011e5e4ad37d4a2"
+  },
+  "protocol_sha256": "e95668c749b98b9542b7793dae0b13d4f5760a5cf56362d0774771a072f29d8d",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "pages": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "request": {
+    "model": "qwen2.5:3b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the question using only the context below.\n\nThe context is an excerpt from a longer document. Some answers are a single value, a name, or a short phrase. If the context does not contain the answer, say so plainly rather than guessing.\n\nGive the answer only — no preamble, no restating the question.\n\nContext:\n5. Data retention and deletion\nThe routine incident evidence store retains investigation artefacts for 21 days. Security audit events\nare retained for 180 days. Temporary transcription buffers expire after 48 hours.\nThe retention job runs daily and removes records based on creation time unless an incident is under a\ndocumented hold. Retention does not authorize the disclosure of stored data to an external party.\nThe three stores serve different purposes and their retention limits must not be substituted for one\nanother.\nFictional benchmark fixture  no real company or private data\n5\n\n6. Approval and access boundaries\nA generated investigation is initially a draft. The Quality Reviewer role must approve the investigation\nbefore it can be published to the dashboard. The Ops Lead role authorizes deployment changes, not\nroutine report publication.\nA Service Reader has access to published investigations only. The incident commander can request a\nnew draft but cannot silently bypass review. The event audit trail records who approved and when.\nThe system checks the caller role on the server for every approval request; hiding buttons is not\nconsidered authorization.\nFictional benchmark fixture  no real company or private data\n6\n\n7. Document retrieval and traceability\nThe evidence service attaches a source page identifier to each retrieved passage. The agent may cite\nsupporting material, but the absence of citations should cause the reviewer to flag the answer for\nverification.\nFor the staging demo, an index contains only synthetic data. The demo retrieval budget is five\npassages per question. A passage with an unavailable document reference is discarded before\ngeneration.\nThe retrieval budget is not the model token budget. Changing the number of passages may affect\nlatency and answer coverage.\nFictional benchmark fixture  no real company or private data\n7\n\n8. Incident triage and status reporting\nFor an incident whose confidence is below the review threshold, the investigation report status is\nNEEDS_REVIEW. A successful automated report uses the REVIEWED status only after human\napproval; a transport error uses FAILED.\nSandbox evaluations are carried out using the local runner and do not call a billed inference API. A\nreport should list which evidence sources it consulted and which ones were unavailable.\nThe operator must distinguish a timed-out model call from a decision not to answer. Neither is silently\nconverted into a successful diagnosis.\nFictional benchmark fixture  no real company or private data\n8\n\n\nQuestion: How long are security audit events retained?\n\nAnswer:"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "num_predict": 160
+    }
+  },
+  "response": "180 days",
+  "error": null,
+  "finish_reason": "stop",
+  "native_response": {
+    "model": "qwen2.5:3b-instruct",
+    "created_at": "2026-12-23T20:53:02.82043Z",
+    "message": {
+      "role": "assistant",
+      "content": "180 days"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 426416541,
+    "load_duration": 892833,
+    "prompt_eval_count": 602,
+    "prompt_eval_cached_count": 90,
+    "prompt_eval_duration": 350853000,
+    "eval_count": 5,
+    "eval_duration": 70592000
+  },
+  "elapsed_s": 0.4933315419999995
+}

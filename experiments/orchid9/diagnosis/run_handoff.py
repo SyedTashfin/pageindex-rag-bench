@@ -35,7 +35,9 @@ def prompt_template():
     path = REPO / "bench/adapters/pgvector_baseline.py"
     tree = ast.parse(path.read_text(encoding="utf-8"))
     for node in tree.body:
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "GROUNDED_PROMPT" for t in node.targets):
+        if isinstance(node, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id == "GROUNDED_PROMPT" for t in node.targets
+        ):
             value = ast.literal_eval(node.value)
             if isinstance(value, str):
                 return value
@@ -69,13 +71,22 @@ def run(output):
     candidates = []
     template = prompt_template()
     protocol_sha = sha(PROTO.read_bytes())
-    questions = [(q["id"], q["question"]) for q in json.loads((STUDY / "questions.json").read_text())]
+    questions = [
+        (q["id"], q["question"]) for q in json.loads((STUDY / "questions.json").read_text())
+    ]
     for qid, question in questions:
         path = STUDY / "runs/pageindex-0.8.13" / f"pageindex-{qid}.json"
         data = path.read_bytes()
         raw = json.loads(data)
         pages, context = retrieved_text(raw)
-        request = {"model": MODEL, "messages": [{"role": "user", "content": template.format(context=context, question=question)}], "stream": False, "options": {"temperature": 0, "num_predict": 160}}
+        request = {
+            "model": MODEL,
+            "messages": [
+                {"role": "user", "content": template.format(context=context, question=question)}
+            ],
+            "stream": False,
+            "options": {"temperature": 0, "num_predict": 160},
+        }
         candidates.append((qid, path, sha(data), pages, request))
     versions = http_json("/api/tags")
     if not any(m["name"] == MODEL and m["digest"] == DIGEST for m in versions["models"]):
@@ -84,25 +95,53 @@ def run(output):
     deadline = time.monotonic() + 180
     for qid, source_path, digest, pages, request in candidates:
         start = time.monotonic()
-        r = {"id": qid, "system": "pageindex_handoff", "status": "error", "source_agent": {"path": source_path.relative_to(REPO).as_posix(), "sha256": digest}, "protocol_sha256": protocol_sha, "model_digest": DIGEST, "pages": pages, "request": request, "response": None, "error": None, "finish_reason": None}
+        r = {
+            "id": qid,
+            "system": "pageindex_handoff",
+            "status": "error",
+            "source_agent": {"path": source_path.relative_to(REPO).as_posix(), "sha256": digest},
+            "protocol_sha256": protocol_sha,
+            "model_digest": DIGEST,
+            "pages": pages,
+            "request": request,
+            "response": None,
+            "error": None,
+            "finish_reason": None,
+        }
         remaining = deadline - start
         if remaining <= 0:
             r["status"] = "not_run_budget"
         else:
             try:
-                child = subprocess.run([sys.executable, __file__, "--one"], input=json.dumps(request), text=True, capture_output=True, timeout=min(20, remaining), check=True)
+                child = subprocess.run(
+                    [sys.executable, __file__, "--one"],
+                    input=json.dumps(request),
+                    text=True,
+                    capture_output=True,
+                    timeout=min(20, remaining),
+                    check=True,
+                )
                 raw = json.loads(child.stdout)
                 r["native_response"] = raw
                 r["response"] = raw.get("message", {}).get("content")
                 r["finish_reason"] = raw.get("done_reason")
-                r["status"] = "answer" if isinstance(r["response"], str) and r["response"].strip() and raw.get("done") is True and r["finish_reason"] == "stop" else "incomplete"
+                r["status"] = (
+                    "answer"
+                    if isinstance(r["response"], str)
+                    and r["response"].strip()
+                    and raw.get("done") is True
+                    and r["finish_reason"] == "stop"
+                    else "incomplete"
+                )
             except subprocess.TimeoutExpired:
                 r["status"] = "timeout"
                 r["error"] = "Per-case or aggregate deadline expired; no retry"
             except (subprocess.CalledProcessError, ValueError, OSError) as exc:
                 r["error"] = f"{type(exc).__name__}: {exc}"
         r["elapsed_s"] = time.monotonic() - start
-        (output / f"{qid}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        (output / f"{qid}.json").write_text(
+            json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         print(qid, r["status"], pages, repr(r["response"]), f"{r['elapsed_s']:.2f}s", flush=True)
 
 

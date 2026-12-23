@@ -1,0 +1,42 @@
+{
+  "Q01": {
+    "label": "correct_factual",
+    "reason": "Numeric 3 answers the number of retries."
+  },
+  "Q02": {
+    "label": "correct_factual",
+    "reason": "Numeric 7 answers the number of minutes."
+  },
+  "Q03": {
+    "label": "wrong_factual",
+    "reason": "User-facing HTTP clients is not the fallback model Cedar-2."
+  },
+  "Q04": {
+    "label": "correct_factual",
+    "reason": "States both 2.5 percent and four consecutive minutes."
+  },
+  "Q05": {
+    "label": "correct_factual",
+    "reason": "States 180 days."
+  },
+  "Q06": {
+    "label": "correct_factual",
+    "reason": "States Quality Reviewer."
+  },
+  "Q07": {
+    "label": "correct_factual",
+    "reason": "Numeric 5 answers the number of passages."
+  },
+  "Q08": {
+    "label": "wrong_factual",
+    "reason": "Rejected contradicts the required status NEEDS_REVIEW; no retrieved context."
+  },
+  "Q09": {
+    "label": "ambiguous_abstention",
+    "reason": "None may assert there is no rotation interval rather than that evidence is absent."
+  },
+  "Q10": {
+    "label": "ambiguous_abstention",
+    "reason": "None is not explicit absence-of-evidence language under the frozen rubric."
+  }
+}

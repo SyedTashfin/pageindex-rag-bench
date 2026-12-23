@@ -1,0 +1,49 @@
+{
+  "id": "Q06",
+  "system": "pageindex_handoff",
+  "status": "answer",
+  "source_agent": {
+    "path": "experiments/orchid9/runs/pageindex-0.8.13/pageindex-Q06.json",
+    "sha256": "bcfebdd34dcf6dab9f801d4a291d8cd776c78f69cb7b2373b0f464b3520cca18"
+  },
+  "protocol_sha256": "e95668c749b98b9542b7793dae0b13d4f5760a5cf56362d0774771a072f29d8d",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "pages": [
+    6
+  ],
+  "request": {
+    "model": "qwen2.5:3b-instruct",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the question using only the context below.\n\nThe context is an excerpt from a longer document. Some answers are a single value, a name, or a short phrase. If the context does not contain the answer, say so plainly rather than guessing.\n\nGive the answer only — no preamble, no restating the question.\n\nContext:\n6. Approval and access boundaries\nA generated investigation is initially a draft. The Quality Reviewer role must approve the investigation\nbefore it can be published to the dashboard. The Ops Lead role authorizes deployment changes, not\nroutine report publication.\nA Service Reader has access to published investigations only. The incident commander can request a\nnew draft but cannot silently bypass review. The event audit trail records who approved and when.\nThe system checks the caller role on the server for every approval request; hiding buttons is not\nconsidered authorization.\nFictional benchmark fixture  no real company or private data\n6\n\n\nQuestion: Which role must approve an investigation before dashboard publication?\n\nAnswer:"
+      }
+    ],
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "num_predict": 160
+    }
+  },
+  "response": "Quality Reviewer",
+  "error": null,
+  "finish_reason": "stop",
+  "native_response": {
+    "model": "qwen2.5:3b-instruct",
+    "created_at": "2026-12-23T20:53:03.099669Z",
+    "message": {
+      "role": "assistant",
+      "content": "Quality Reviewer"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 210992834,
+    "load_duration": 897250,
+    "prompt_eval_count": 232,
+    "prompt_eval_cached_count": 90,
+    "prompt_eval_duration": 154583000,
+    "eval_count": 4,
+    "eval_duration": 52477000
+  },
+  "elapsed_s": 0.2791702919999999
+}
