@@ -93,8 +93,12 @@ python -m bench.report
 
 The demo runs a **slice** (three of the 34 documents by default), because
 indexing all 34 through a local model is measured in hours. The code path is
-identical; only the corpus is smaller. Both `bench.run` and `app.server` are
-resumable — indexing is cached, so an interrupted run continues where it stopped.
+identical; only the corpus is smaller. The [runner resume contract](docs/resume-integrity.md)
+binds checkpoints to ordered document-specific cases, input digests and effective
+configuration. Compatible interrupted runs resume; changed or legacy checkpoints are
+rejected before writing. Reports recompute metrics from recorded rows and label partial
+runs. Use fresh index storage/database when indexing settings change; checkpoint validation
+does not authenticate a persistent cache.
 
 ### What running it actually looks like
 
