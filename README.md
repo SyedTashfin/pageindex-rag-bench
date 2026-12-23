@@ -18,10 +18,16 @@ No model calls, database, API keys, or hosted backend are required by the review
 python3.12 -m venv .venv-evidence
 .venv-evidence/bin/python -m pip install -r integration/requirements.txt
 .venv-evidence/bin/python -m integration.report \
-  --bundle experiments/orchid9/diagnosis/evidence-v1.json \
-  --baseline pageindex-0.8.13 --candidate pageindex-handoff-0.8.13
-# Expected exit 2: review_scope_mismatch (separate intervention, not a release pass).
+  --bundle integration/examples/minimal-bundle.json \
+  --baseline retention-baseline --candidate retention-candidate
+# Expected exit 2: review_observed_regression; inspect retention-check.
 ```
+
+This tiny example is a hand-written test fixture, not a model measurement: both versions
+retrieve page 1, but the candidate answers 14 days instead of the correct seven.
+A manager or coding agent can review the wrong answer and its source without rerunning
+a model. The real Orchid-9 agent versus handoff comparison instead returns
+`review_scope_mismatch` (different evaluation scope, not an equivalent release candidate).
 
 [Connect a local MCP client](integration/README.md#connect-a-local-ai-agent)
 or add the optional [RAG evidence review skill](integration/skills/rag-evidence-review/SKILL.md).
