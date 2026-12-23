@@ -1,0 +1,8 @@
+{
+  "description": "Hand-written synthetic interoperability fixture; not model-run observations.",
+  "question": "What retention period does the fictional policy state?",
+  "source_text": "Synthetic example only. Keep the report for seven days.",
+  "baseline_answer": "7 days",
+  "candidate_answer": "14 days",
+  "expected": "7 days"
+}

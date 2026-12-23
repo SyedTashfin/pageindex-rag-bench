@@ -1,0 +1,4 @@
+# A dedicated venv avoids pulling the model, PostgreSQL, or benchmarking stack.
+# MCP's v1 line supports widely deployed stdio hosts; pin the actual tested SDK.
+mcp==1.30.0
+jsonschema>=4.23,<5

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "id": "portable-retention-fixture",
+    "title": "Synthetic interoperability test, not a measured model run",
+    "document_path": "integration/examples/minimal-source.json",
+    "document_sha256": "37f50a730c715f457607f86d5095d40abc48071af8fe3239ee97ec84e96e6899",
+    "page_count": 1,
+    "question_count": 1,
+    "answerable_count": 1,
+    "questions_source": {
+      "path": "integration/examples/minimal-source.json",
+      "sha256": "37f50a730c715f457607f86d5095d40abc48071af8fe3239ee97ec84e96e6899"
+    }
+  },
+  "questions": [
+    {
+      "id": "retention-check",
+      "question": "What retention period does the fictional policy state?",
+      "reference": "7 days",
+      "evidence_pages": [
+        1
+      ],
+      "answerable": true
+    }
+  ],
+  "pages": [
+    {
+      "number": 1,
+      "text": "Synthetic example only. Keep the report for seven days.",
+      "source": {
+        "path": "integration/examples/minimal-source.json",
+        "sha256": "37f50a730c715f457607f86d5095d40abc48071af8fe3239ee97ec84e96e6899"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "retention-baseline",
+      "label": "Fixture baseline",
+      "version": "1",
+      "system": "fixture",
+      "mode": "standard",
+      "requirements_source": null
+    },
+    {
+      "id": "retention-candidate",
+      "label": "Fixture candidate",
+      "version": "2",
+      "system": "fixture",
+      "mode": "standard",
+      "requirements_source": null
+    }
+  ],
+  "observations": [
+    {
+      "id": "retention-baseline/retention-check",
+      "group_id": "retention-baseline",
+      "question_id": "retention-check",
+      "raw_status": "answer",
+      "adjudication": "correct_factual",
+      "answer_shape": "substantive",
+      "correct": true,
+      "reference_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1
+      ],
+      "gold_page_hit": true,
+      "elapsed_s": null,
+      "response": "7 days",
+      "error": null,
+      "tool_events": [],
+      "retrieval_sources": [],
+      "flags": [],
+      "source": {
+        "path": "integration/examples/minimal-source.json",
+        "sha256": "37f50a730c715f457607f86d5095d40abc48071af8fe3239ee97ec84e96e6899"
+      },
+      "judgment_source": {
+        "path": "integration/examples/minimal-source.json",
+        "sha256": "37f50a730c715f457607f86d5095d40abc48071af8fe3239ee97ec84e96e6899"
+      }
+    },
+    {
+      "id": "retention-candidate/retention-check",
+      "group_id": "retention-candidate",
+      "question_id": "retention-check",
+      "raw_status": "answer",
+      "adjudication": "wrong_factual",
+      "answer_shape": "substantive",
+      "correct": false,
+      "reference_pages": [
+        1
+      ],
+      "retrieved_pages": [
+        1
+      ],
+      "gold_page_hit": true,
+      "elapsed_s": null,
+      "response": "14 days",
+      "error": null,
+      "tool_events": [],
+      "retrieval_sources": [],
+      "flags": [],
+      "source": {
+        "path": "integration/examples/minimal-source.json",
+        "sha256": "37f50a730c715f457607f86d5095d40abc48071af8fe3239ee97ec84e96e6899"
+      },
+      "judgment_source": {
+        "path": "integration/examples/minimal-source.json",
+        "sha256": "37f50a730c715f457607f86d5095d40abc48071af8fe3239ee97ec84e96e6899"
+      }
+    }
+  ],
+  "limitations": [
+    "Hand-written interoperability example; no model executed, no measured timing."
+  ]
+}

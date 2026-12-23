@@ -1,0 +1,33 @@
+name: Evidence integration (offline)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "integration/**"
+      - "experiments/orchid9/diagnosis/**"
+      - ".github/workflows/evidence-integration.yml"
+  pull_request:
+    paths:
+      - "integration/**"
+      - "experiments/orchid9/diagnosis/**"
+      - ".github/workflows/evidence-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only transport and validation dependencies
+        run: python -m pip install -r integration/requirements.txt pytest ruff
+      - name: Lint
+        run: ruff check integration
+      - name: Validate portable bundles, deterministic gate and actual MCP client
+        run: python -m pytest integration/tests -q
