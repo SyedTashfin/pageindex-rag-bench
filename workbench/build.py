@@ -41,6 +41,25 @@ def build(output: Path, bundle: Path) -> None:
     (output / "index.html").write_text(html, encoding="utf-8")
     (output / ".nojekyll").write_text("", encoding="utf-8")
 
+    product = HERE / "product"
+    product_output = output / "product"
+    product_output.mkdir(exist_ok=True)
+    product_js = (product / "product-v1.js").read_bytes().replace(
+        b"../evidence-v1.json", f"../{evidence_name}".encode()
+    )
+    product_css = (product / "product-v1.css").read_bytes()
+    product_js_name = hashed_name("product-v1.js", product_js)
+    product_css_name = hashed_name("product-v1.css", product_css)
+    (product_output / product_js_name).write_bytes(product_js)
+    (product_output / product_css_name).write_bytes(product_css)
+    product_html = (
+        (product / "index.html")
+        .read_text(encoding="utf-8")
+        .replace("product-v1.js", product_js_name)
+        .replace("product-v1.css", product_css_name)
+    )
+    (product_output / "index.html").write_text(product_html, encoding="utf-8")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
