@@ -283,6 +283,12 @@ def test_native_ragas_import_review_in_browser(tmp_path, browser):
         page.goto(url)
         page.get_by_role("heading", name="Producer-adjudicated incorrect answer.").wait_for()
         assert "How long" in page.get_by_role("heading", level=1).inner_text()
+        assert "Exact-match baseline" in page.locator(
+            "[data-group-select=left] option:checked"
+        ).inner_text()
+        assert "Exact-match candidate" in page.locator(
+            "[data-group-select=right] option:checked"
+        ).inner_text()
         assert page.locator(".answer-output").nth(0).text_content() == "7 days"
         assert page.locator(".answer-output").nth(1).text_content() == "14 days"
         page.locator("[data-tab=evidence]").click()

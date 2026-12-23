@@ -13,6 +13,7 @@ from typing import Any
 
 from .evidence import (
     MAX_BYTES,
+    RAGAS_EXACT_SYSTEM,
     Evidence,
     EvidenceError,
     _finite,
@@ -170,8 +171,8 @@ def import_bundle(baseline: Path, candidate: Path, pages_path: Path) -> dict[str
         "questions": questions,
         "pages": [{"number": n, "text": p, "source": document_source} for n, p in pages.items()],
         "groups": [{
-            "id": name, "label": f"Imported {name}", "version": source["sha256"][:12],
-            "system": "paired-ragas-exact-output", "mode": "standard",
+            "id": name, "label": f"Exact-match {name}", "version": source["sha256"][:12],
+            "system": RAGAS_EXACT_SYSTEM, "mode": "standard",
             "requirements_source": None,
         } for name, source in (("baseline", baseline_source), ("candidate", candidate_source))],
         "observations": observations,

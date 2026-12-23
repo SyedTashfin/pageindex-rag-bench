@@ -13,6 +13,12 @@ from jsonschema import Draft202012Validator
 MAX_BYTES = 2 * 1024 * 1024
 MAX_DEPTH = 32
 OUTPUT_CHAR_LIMIT = 4000
+RAGAS_EXACT_SYSTEM = "paired-ragas-exact-output"
+RAGAS_EXACT_WARNING = (
+    "Imported exact-output group: correctness means literal, case- and whitespace-sensitive "
+    "response/reference equality only, not semantic or factual judgment, grounding, or a "
+    "Ragas metric score. Shared comparison scope does not verify actual model, system, or run."
+)
 SCHEMA = Path(__file__).with_name("schema-v1.json")
 DEFAULT_BUNDLE = (
     Path(__file__).resolve().parents[1]
@@ -308,7 +314,11 @@ class Evidence:
             baseline=detail(baseline_id), candidate=detail(candidate_id),
             baseline_mode=self.groups[baseline_id]["mode"],
             candidate_mode=self.groups[candidate_id]["mode"],
-            warning="A page hit is not proof of grounding; timing scopes can differ.",
+            warning="A page hit is not proof of grounding; timing scopes can differ." + (
+                f" {RAGAS_EXACT_WARNING}" if RAGAS_EXACT_SYSTEM in (
+                    self.groups[baseline_id]["system"], self.groups[candidate_id]["system"]
+                ) else ""
+            ),
         )
 
     def read_page(self, page: int, offset: int = 0) -> dict:
@@ -411,5 +421,7 @@ class Evidence:
                 "This deterministic review gate is based on producer-provided judgments, "
                 "not a statistical test, authorization to deploy, or proof of causal change. "
                 "Use compare_case for provenance and inspect the original records."
+                + (f" {RAGAS_EXACT_WARNING}"
+                   if RAGAS_EXACT_SYSTEM in (base["system"], cand["system"]) else "")
             ),
         )

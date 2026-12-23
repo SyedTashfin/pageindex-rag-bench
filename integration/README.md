@@ -79,7 +79,8 @@ the existing evidence validator and the standard library.
 - `--exact-match` is mandatory opt-in to a **literal, case/whitespace-sensitive**
   answer contract for short factual outputs. The evidence schema's correctness
   labels describe equality only, not a Ragas score, semantic correctness or
-  grounding. Do not use this for paraphrasing, long-form judging or abstention.
+  grounding. Browser group labels identify exact-match scoring, and both CLI and MCP
+  regression warnings repeat this limitation. Do not use this for paraphrasing, long-form judging or abstention.
 - Nothing infers model identity, execution timing, tool calls, causality or a
   production system match. The same group scope describes the supplied comparison
   format, not a verified experiment. Use the actual upstream experiment metadata

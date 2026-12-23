@@ -48,6 +48,10 @@ def test_native_fixture_import_and_gate(tmp_path):
     assert result["decision"] == "review_observed_regression"
     assert result["correctness_regressions"] == ["Q001", "Q002"]
     assert result["gold_page_losses"] == ["Q002"]
+    assert "not semantic or factual judgment" in result["warning"]
+    assert "does not verify actual model, system, or run" in result["warning"]
+    assert evidence.groups["baseline"]["label"] == "Exact-match baseline"
+    assert evidence.groups["candidate"]["label"] == "Exact-match candidate"
     assert evidence.matrix["candidate", "Q001"]["gold_page_hit"] is True
     assert evidence.matrix["candidate", "Q001"]["response"] == "14 days"
     assert all(o["elapsed_s"] is None and not o["tool_events"]
@@ -65,6 +69,7 @@ def test_native_fixture_import_and_gate(tmp_path):
     ], cwd=ROOT, capture_output=True, text=True)
     assert gate.returncode == 2
     assert json.loads(gate.stdout)["gold_page_losses"] == ["Q002"]
+    assert "not semantic or factual judgment" in json.loads(gate.stdout)["warning"]
     old = output.read_bytes()
     again, _ = command(tmp_path)
     assert again.returncode == 3 and output.read_bytes() == old
@@ -156,6 +161,7 @@ def test_imported_bundle_official_mcp_client(tmp_path):
                 })
                 assert not response.isError
                 assert response.structuredContent["gold_page_losses"] == ["Q002"]
+                assert "not semantic or factual judgment" in response.structuredContent["warning"]
                 compare = await session.call_tool("compare_case", {
                     "question_id": "Q001", "baseline_id": "baseline",
                     "candidate_id": "candidate",
@@ -163,5 +169,6 @@ def test_imported_bundle_official_mcp_client(tmp_path):
                 assert not compare.isError
                 assert compare.structuredContent["candidate"]["response"]["text"] == "14 days"
                 assert compare.structuredContent["candidate"]["gold_page_hit"] is True
+                assert "not semantic or factual judgment" in compare.structuredContent["warning"]
 
     asyncio.run(asyncio.wait_for(verify(), timeout=20))
