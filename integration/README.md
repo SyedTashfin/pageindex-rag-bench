@@ -68,6 +68,14 @@ examples, not changes to an existing Hermes or Claude installation. A genuine of
 SDK client has been tested over a real stdio subprocess with the 2025-11-25 handshake;
 specific desktop/agent host versions were not tested.
 
+### Optional agent skill
+
+Copy [rag-evidence-review](skills/rag-evidence-review/) into your agent host’s skills
+directory using its normal installation method. The `SKILL.md` follows the
+[Agent Skills format](https://agentskills.io/home) and describes an evidence review sequence,
+including what to report and when not to infer causation. It assumes the MCP server is
+already configured; it does not install dependencies or auto-authorize actions.
+
 ### Seven read-only tools
 
 | Tool | Purpose |

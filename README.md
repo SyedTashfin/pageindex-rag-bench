@@ -4,7 +4,29 @@ When a document agent retrieves the right page but returns no usable answer, an 
 
 **Measured on one original fictional eight-page playbook (10 questions):** PageIndex 0.8.13 answered **1/10** correctly; one post-hoc grounded synthesis call per question using the *same already-returned evidence*, via a changed native Ollama interface, achieved **6/10**. All six gold-hit factual cases were answered; both unanswerable cases still received ambiguous `None`, and the empty-context case guessed. Separate oracle-page control: **8/8 factual** (gold pages supplied, not discovered). Newer-stack pgvector baseline: **9/10**. These are descriptive observations, not causal proof or a ranking across real-world documents. The 34-document corpus remains unscored by this study.
 
-**[Open the interactive evidence workbench](https://syedtashfin.github.io/pageindex-rag-bench/) · [Evidence workbench and CLI guide](experiments/orchid9/diagnosis/README.md) · [Historical methodology](experiments/orchid9/README.md) · [Post-hoc intervention protocol](experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) · [Raw handoff records and judgments](experiments/orchid9/diagnosis/handoff-run/)**
+**[Product overview](https://syedtashfin.github.io/pageindex-rag-bench/product/) · [Open the interactive evidence workbench](https://syedtashfin.github.io/pageindex-rag-bench/) · [Evidence workbench and CLI guide](experiments/orchid9/diagnosis/README.md) · [Historical methodology](experiments/orchid9/README.md) · [Post-hoc intervention protocol](experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) · [Raw handoff records and judgments](experiments/orchid9/diagnosis/handoff-run/)**
+
+### Integrate with an AI agent or CI
+
+The [local MCP server and regression CLI](integration/README.md) accept a bounded,
+validated evidence snapshot, including the supplied Orchid-9 records or a compatible
+local bundle. An agent can list failures, inspect source pages and trace events, compare
+recorded runs, and obtain a deterministic review decision with record provenance.
+No model calls, database, API keys, or hosted backend are required by the reviewer.
+
+```bash
+python3.12 -m venv .venv-evidence
+.venv-evidence/bin/python -m pip install -r integration/requirements.txt
+.venv-evidence/bin/python -m integration.report \
+  --bundle experiments/orchid9/diagnosis/evidence-v1.json \
+  --baseline pageindex-0.8.13 --candidate pageindex-handoff-0.8.13
+# Expected exit 2: review_scope_mismatch (separate intervention, not a release pass).
+```
+
+[Connect a local MCP client](integration/README.md#connect-a-local-ai-agent)
+or add the optional [RAG evidence review skill](integration/skills/rag-evidence-review/SKILL.md).
+The gate consumes producer-provided judgments, flags missing or regressing cases, and
+does not semantically score answers or issue deployment authorization.
 
 ### Inspect the evidence offline
 
@@ -139,7 +161,7 @@ Three sets are derived from Apache-2.0 annotations, so all of them are reproduci
 
 The curated 62 was verified at derivation time to be **62 of 62 verbatim present** in the
 Apache-2.0 derivation. Results on those 62 are therefore directly comparable to the published
-figures, and the 222 further questions in `full_284` are scored too — which the comparison point
+figures, and the 222 further questions in `full_284` can be scored by the harness — which the comparison point
 does not do.
 
 ## Results
