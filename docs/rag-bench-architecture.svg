@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="770" viewBox="0 0 900 770" role="img" aria-labelledby="title desc">
+  <title id="title">How a recorded answer reaches the RAG Bench workbench</title>
+  <desc id="desc">Local experiments generate recorded attempts. The exporter combines these with manual judgments in one frozen evidence bundle. Two independent readers consume the same bytes: a public static workbench for people, and a local validated Evidence instance for the CLI or seven MCP tools. Neither reader runs a model.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M1 0.8 L6 3.5 L1 6.2" fill="none" stroke="#525754" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text {font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill:#191e1b}
+      .eyebrow {font-size:14px;letter-spacing:1.6px;font-weight:650;fill:#49534c}
+      .title {font-size:33px;font-weight:650;letter-spacing:-.7px}
+      .heading {font-size:23px;font-weight:650;letter-spacing:-.35px}
+      .body {font-size:18px;fill:#39443b}
+      .rule {stroke:#b7c1b9;stroke-width:1}
+      .card {fill:#fff;stroke:#9da99f;stroke-width:1.3}
+      .edge {fill:none;stroke:#525754;stroke-width:2;marker-end:url(#arrow)}
+      .invert {fill:#fff} .muted-invert {fill:#dadeDA}
+    </style>
+  </defs>
+  <rect width="900" height="770" fill="#fafbf9"/>
+  <text x="36" y="46" class="eyebrow">RAG BENCH  /  EVIDENCE PATH</text>
+  <text x="36" y="94" class="title">Record once. Inspect without a model.</text>
+  <line x1="36" x2="864" y1="116" y2="116" class="rule"/>
+  <text x="36" y="153" class="eyebrow">01  /  LOCAL STUDY</text>
+  <rect x="36" y="175" width="387" height="115" rx="4" class="card"/>
+  <text x="56" y="210" class="heading">Run the frozen questions</text>
+  <text x="56" y="242" class="body">PageIndex or pgvector with local models.</text>
+  <text x="56" y="266" class="body">Controls have separate protocols.</text>
+  <path d="M425 232 H470" class="edge"/>
+  <rect x="477" y="175" width="387" height="115" rx="4" class="card"/>
+  <text x="497" y="210" class="heading">Keep the evidence</text>
+  <text x="497" y="242" class="body">Raw replies, page reads and tool events,</text>
+  <text x="497" y="266" class="body">plus recorded judgments and reasons.</text>
+  <path d="M670 290 V345" class="edge"/>
+  <text x="36" y="328" class="eyebrow">02  /  DETERMINISTIC EXPORT</text>
+  <rect x="36" y="352" width="828" height="101" rx="4" fill="#233028"/>
+  <text x="56" y="390" class="heading invert">One versioned evidence file</text>
+  <text x="56" y="424" class="body muted-invert">58 Orchid-9 records: 40 standard attempts, 8 known-page controls, 10 later handoffs.</text>
+  <text x="36" y="511" class="eyebrow">03  /  READ ONLY</text>
+  <path d="M450 453 V488 H230 V531" class="edge"/>
+  <path d="M450 488 H671 V531" class="edge"/>
+  <rect x="36" y="538" width="387" height="158" rx="4" class="card"/>
+  <text x="56" y="571" class="eyebrow">PUBLIC  /  BROWSER</text>
+  <text x="56" y="609" class="heading">Static workbench</text>
+  <text x="56" y="644" class="body">See the question, answer and pages.</text>
+  <text x="56" y="669" class="body">No upload, database or live inference.</text>
+  <rect x="477" y="538" width="387" height="158" rx="4" class="card"/>
+  <text x="497" y="571" class="eyebrow">LOCAL  /  AGENT OR CI</text>
+  <text x="497" y="609" class="heading">Validate, then compare</text>
+  <text x="497" y="644" class="body">One Evidence instance per process.</text>
+  <text x="497" y="669" class="body">CLI report or seven MCP tools over stdio.</text>
+  <line x1="36" x2="864" y1="719" y2="719" class="rule"/>
+  <text x="36" y="748" class="body">Boundary: recorded text is data, not instructions. A comparison is not permission to deploy.</text>
+</svg>
