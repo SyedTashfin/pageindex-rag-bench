@@ -20,6 +20,45 @@
 
 The larger [benchmark runner](../bench/run.py) and [local interactive demo](../app/server.py) are separate routes for running adapters on a local corpus. Their output is **not** automatically published, and the ten-question results are not a score for that corpus.
 
+## Technical boundaries and orchestration
+
+```mermaid
+flowchart TD
+  subgraph MEASURE["Offline measured fixture"]
+    Q["Frozen questions + fictional playbook"]
+    S["PageIndex agent / pgvector baseline"]
+    C["Separate known-page and handoff protocols"]
+    O["Raw recorded responses, page reads, tool calls"]
+    J["Manual frozen-rubric judgments"]
+    Q --> S --> O
+    Q --> C --> O
+    O --> J
+    O --> X["build_bundle.py"]
+    J --> X
+  end
+  X --> B["Evidence v1 JSON (digest + declared source hashes)"]
+  B --> P["workbench/build.py · static export"]
+  P --> H["GitHub Pages · read-only public browser"]
+  B --> V["integration/evidence.py · bounded validation"]
+  U["A user-selected local conforming bundle"] --> V
+  V --> R["integration/report.py · JSON / exit code"]
+  V --> M["integration/server.py · seven read-only MCP tools"]
+  M --> A["Configured local MCP client"]
+  R --> CI["CI / human release review"]
+  subgraph GENERAL["Separate general corpus benchmark"]
+    G["bench/run.py · PageIndex / pgvector adapters"]
+    K["Local checkpoints / raw result files"]
+    G --> K
+  end
+  K -. "No automatic export or score claim" .-> U
+```
+
+The computation path and review path are deliberately separate. Only a benchmark run
+executes inference; the browser, MCP and paired regression report consume saved records.
+The MCP host can still choose a remote model, so sanitisation is the user's responsibility.
+A general runner output needs an explicit conforming exporter and human/declared judgments;
+it is not silently treated as a portable evidence bundle.
+
 ## A decision a team can actually make
 
 Suppose a team changes the assistant used to look up its support handbook. Before accepting the change, export the two recorded versions into a [portable single-document bundle](../integration/README.md#portability-and-data-boundaries). Run the review gate in CI. If it reports a loss, a human or coding agent can inspect that question's source page, both answers and the grading reason. The team decides whether to change retrieval, change how the answer is produced, or collect more evidence.
