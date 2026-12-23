@@ -26,7 +26,8 @@ python3.12 -m venv .venv-evidence
 This tiny example is a hand-written test fixture, not a model measurement: both versions
 retrieve page 1, but the candidate answers 14 days instead of the correct seven.
 A manager or coding agent can review the wrong answer and its source without rerunning
-a model. The real Orchid-9 agent versus handoff comparison instead returns
+a model. A [private local browser export](integration/README.md) opens a conforming bundle
+with the same mobile-friendly evidence UI, without publishing its contents. The real Orchid-9 agent versus handoff comparison instead returns
 `review_scope_mismatch` (different evaluation scope, not an equivalent release candidate).
 
 [Connect a local MCP client](integration/README.md#connect-a-local-ai-agent)

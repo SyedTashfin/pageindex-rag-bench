@@ -16,7 +16,7 @@
 | Separate the controls | Count **40 standard attempts**, **8 known-page controls** (answerable cases only), and **10 subsequently measured handoffs**. The handoff retained returned text but changed the prompt, call interface and generation budget. These are not 58 independent questions. | [Known-page protocol](../experiments/orchid9/GOLD_CONTROL_PROTOCOL.md) · [handoff protocol](../experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) |
 | Export | Bind each observation to a question, configuration, original record and judgment. Rebuild the canonical JSON from checked-in files and compare bytes; no model required. | [Exporter](../experiments/orchid9/diagnosis/build_bundle.py) · [snapshot](../experiments/orchid9/diagnosis/evidence-v1.json) |
 | Show | Publish that JSON under a content-addressed asset name, alongside the static product page and workbench. The browser does not call the MCP process or the experiment runner. | [Static build](../workbench/build.py) · [Pages checks](../.github/workflows/workbench-pages.yml) |
-| Review | The local reader validates structure, references and score consistency, then computes paired changes. The CLI and MCP call the same comparison code. A mismatch in scope or missing cases is not a pass. | [Review engine](../integration/evidence.py) · [CLI](../integration/report.py) · [stdio server](../integration/server.py) · [integration tests](../integration/tests/) |
+| Review | The local reader validates structure, references and score consistency, then computes paired changes. The local browser export, CLI and MCP reuse the same bundle validator. The CLI and MCP call the same comparison code. A mismatch in scope or missing cases is not a pass. | [Review engine](../integration/evidence.py) · [CLI](../integration/report.py) · [stdio server](../integration/server.py) · [integration tests](../integration/tests/) |
 
 The larger [benchmark runner](../bench/run.py) and [local interactive demo](../app/server.py) are separate routes for running adapters on a local corpus. Their output is **not** automatically published, and the ten-question results are not a score for that corpus.
 
@@ -42,6 +42,7 @@ flowchart TD
   B --> V["integration/evidence.py · bounded validation"]
   U["A user-selected local conforming bundle"] --> V
   V --> R["integration/report.py · JSON / exit code"]
+  V --> L["workbench/build.py --portable · loopback review"]
   V --> M["integration/server.py · seven read-only MCP tools"]
   M --> A["Configured local MCP client"]
   R --> CI["CI / human release review"]
@@ -72,7 +73,7 @@ Try the hand-written retention-policy example. The reference says **7 days**; th
 # Exit 2: review_observed_regression. Inspect retention-check.
 ```
 
-With a coding agent, ask it to call `compare_case` for the flagged pair, then `read_page` or `read_tool_event` as appropriate. For a human reviewer, the canonical study illustrates the same reasoning in the public browser; **the public site does not accept a team's uploads**. To verify the published study against this checkout, run `python3 experiments/orchid9/diagnosis/build_bundle.py --check`.
+With a coding agent, ask it to call `compare_case` for the flagged pair, then `read_page` or `read_tool_event` as appropriate. For a human reviewer, [build a private local browser review](../integration/README.md#review-your-own-bundle-in-a-browser-no-mcp-host-required) from the same validated file. The canonical study illustrates the same reasoning in the public browser; **the public site does not accept a team's uploads**. To verify the published study against this checkout, run `python3 experiments/orchid9/diagnosis/build_bundle.py --check`.
 
 ## What to trust, and what not to
 
