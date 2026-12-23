@@ -5,33 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="RAG Bench is an open-source workbench for inspecting where document AI fails, from retrieval and tools to the final answer.">
-  <title>RAG Bench — Find the failure behind the answer</title>
+  <title>RAG Bench — Debug document AI with its evidence</title>
   <link rel="stylesheet" href="./product-v1.css">
   <script type="module" src="./product-v1.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="announcement frame">
+    <div><strong>Local MCP &amp; CLI</strong><span>Bring recorded evidence to your own tools.</span></div>
+    <a href="#integration">Learn more <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="site-shell">
   <header class="site-header frame">
     <a class="brand" href="./" aria-label="RAG Bench product home">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M8 16v-6m5 9V7m5 9V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>RAG Bench
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>RAG Bench
     </a>
     <nav aria-label="Product navigation">
-      <a href="#workflow">How it works</a><a href="#study">Results</a><a href="#integration">Developers</a>
+      <a href="#workflow">Workflow</a><a href="#study">Results</a><a href="#integration">Developers</a>
       <a href="https://github.com/SyedTashfin/pageindex-rag-bench">Source code</a>
     </nav>
-    <a class="button button-outline" href="../">Open workbench <span aria-hidden="true">↗</span></a>
+    <div class="nav-actions">
+      <a class="nav-source" href="https://github.com/SyedTashfin/pageindex-rag-bench">GitHub</a>
+      <a class="button button-primary header-cta" href="../">Open app</a>
+    </div>
   </header>
   <main id="main">
     <section class="frame hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> Open-source evaluation workbench</p>
-        <h1 id="headline">Find the failure<br class="desktop-break"> behind the answer.</h1>
-        <p class="lead">When document AI gets an answer wrong, find out whether the problem was search, tools, or the model’s final response.</p>
+        <h1 id="headline">Debug document AI<br>with its evidence.</h1>
+        <p class="lead">Compare saved answers, trace retrieval, and inspect the original source.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="../">Explore the workbench <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="../">Explore the workbench</a>
+          <a class="button button-outline" href="#workflow">How it works</a>
         </div>
-        <p class="hero-note">No sign-up. Recorded results, not a live model.</p>
+        <p class="hero-note">Open source <span aria-hidden="true">·</span> Recorded study <span aria-hidden="true">·</span> No live model</p>
+      </div>
+      <figure class="product-preview">
+        <a href="../" aria-label="Open the interactive RAG Bench workbench">
+          <picture>
+            <source media="(max-width: 700px)" srcset="./workbench-mobile.png">
+            <img src="./workbench-desktop.png" width="2880" height="1800" alt="Actual RAG Bench workbench showing Q02, its recorded answers, tool trace and source document.">
+          </picture>
+        </a>
+        <figcaption><span>Actual workbench · Orchid-9 synthetic fixture</span><a href="../">Open interactive view <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </section>
+    <section class="frame example" id="workflow" aria-labelledby="workflow-title">
+      <div class="example-copy">
+        <p class="section-label">A recorded investigation</p>
+        <h2 id="workflow-title">Finding a page and answering the question are different.</h2>
+        <p>The agent returned the right page but never completed its answer. The separate handoff answered using the returned text. Inspect the records to see where each step diverged.</p>
+        <a class="text-link" href="../">Review every question <span aria-hidden="true">↗</span></a>
       </div>
       <div class="demo" aria-label="Interactive recorded failure investigation">
         <header class="demo-header">
@@ -76,34 +100,8 @@
         <p class="load-error" role="status" hidden>Could not load the recorded fixture. Open the full workbench or inspect the repository.</p>
       </div>
     </section>
-    <section class="frame workflow" id="workflow" aria-labelledby="workflow-title">
-      <div class="section-top">
-        <p class="eyebrow"><span class="section-index">01</span> The workflow</p>
-        <div><h2 id="workflow-title">From a bad answer<br class="desktop-break"> to a concrete next step.</h2><p>Give reviewers evidence they can inspect rather than another accuracy score they have to trust.</p></div>
-      </div>
-      <div class="workflow-list">
-        <article class="workflow-row">
-          <span class="row-index">01</span>
-          <div class="row-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="3" y="5" width="10" height="20" rx="2"/><rect x="17" y="5" width="10" height="20" rx="2"/><path d="m6 11 2.5 2.5 3.5-4M20 11l4 4m0-4-4 4"/></svg></div>
-          <div class="row-copy"><h3>Compare the answers</h3><p>Choose the same question across recorded configurations. See the response, its judgment, and whether the agent ever finished.</p></div>
-          <p class="row-output">Know what failed<span>before changing the model</span></p>
-        </article>
-        <article class="workflow-row">
-          <span class="row-index">02</span>
-          <div class="row-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M8 5v20m0-15h14M8 20h14"/><circle cx="8" cy="5" r="2"/><circle cx="22" cy="10" r="2"/><circle cx="22" cy="20" r="2"/><circle cx="8" cy="25" r="2"/></svg></div>
-          <div class="row-copy"><h3>Follow the tool trace</h3><p>Inspect original tool arguments, returned pages and error messages to separate missing context from orchestration failures.</p></div>
-          <p class="row-output">Find the failure stage<span>without guessing</span></p>
-        </article>
-        <article class="workflow-row">
-          <span class="row-index">03</span>
-          <div class="row-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M6 3h12l6 6v18H6zM18 3v7h6M10 14h10m-10 5h10"/><path d="m11 22 3 2 4-4"/></svg></div>
-          <div class="row-copy"><h3>Check the source</h3><p>Open the evidence, compare the expected answer and verify the original run record. Reproduce the analysis locally.</p></div>
-          <p class="row-output">Review the evidence<span>before trusting the fix</span></p>
-        </article>
-      </div>
-    </section>
     <section class="frame study" id="study" aria-labelledby="study-title">
-      <div class="section-top"><p class="eyebrow"><span class="section-index">02</span> A real recorded study</p><div><h2 id="study-title">Finding the right page<br class="desktop-break"> isn't enough.</h2><p>Orchid-9 is one fictional operations playbook. The experiments separate autonomous retrieval, a limited synthesis call and a known-page control.</p></div></div>
+      <div class="section-top"><p class="section-label">Study results</p><div><h2 id="study-title">Finding the right page<br class="desktop-break"> isn't enough.</h2><p>Orchid-9 is one fictional operations playbook. The experiments separate autonomous retrieval, a limited synthesis call and a known-page control.</p></div></div>
       <div class="study-body">
         <div class="study-numbers"><strong data-total>—</strong><span>recorded observations</span><small>10 questions · 8 pages<br>One synthetic document</small></div>
         <div class="study-results"><p class="result-label">STRICT CORRECT ANSWERS / SAME FIXTURE</p>
@@ -116,11 +114,12 @@
       </div>
     </section>
     <section class="frame integration" id="integration" aria-labelledby="integration-title">
-      <div class="section-top"><p class="eyebrow"><span class="section-index">03</span> For developers</p><div><h2 id="integration-title">Bring the evidence<br class="desktop-break"> to your own tools.</h2><p>Use the local MCP server or regression CLI to inspect recorded traces, compare runs and flag changes for review. Bring a validated local evidence bundle; no model calls or stored credentials.</p></div></div>
+      <div class="section-top"><p class="section-label">For developers</p><div><h2 id="integration-title">Bring the evidence<br class="desktop-break"> to your own tools.</h2><p>Use the local MCP server or regression CLI to inspect recorded traces, compare runs and flag changes for review. Bring a validated local evidence bundle; no model calls or stored credentials.</p></div></div>
       <div class="integration-footer"><span>Read-only by design. No hosted backend is required.</span><a class="button button-outline" href="https://github.com/SyedTashfin/pageindex-rag-bench/tree/main/integration">Local MCP &amp; CLI <span aria-hidden="true">↗</span></a></div>
     </section>
-    <section class="frame closing" aria-labelledby="closing-title"><div><p class="eyebrow"><span class="dot"></span> Inspect it yourself</p><h2 id="closing-title">Start with the evidence.</h2><p>Explore every recorded question, source page and tool trace in your browser.</p></div><a class="button button-primary" href="../">Open RAG Bench <span aria-hidden="true">↗</span></a></section>
+    <section class="frame closing" aria-labelledby="closing-title"><div><p class="section-label">Inspect it yourself</p><h2 id="closing-title">Start with the evidence.</h2><p>Explore every recorded question, source page and tool trace in your browser.</p></div><a class="button button-primary" href="../">Open RAG Bench <span aria-hidden="true">↗</span></a></section>
   </main>
   <footer class="site-footer frame"><span>RAG Bench <span class="footer-divider">/</span> Built by <a href="https://syedtashfin.com">Syed Mohammad Shah Mostafa</a></span><a href="https://github.com/SyedTashfin/pageindex-rag-bench">GitHub ↗</a></footer>
+  </div>
 </body>
 </html>

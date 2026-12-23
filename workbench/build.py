@@ -58,6 +58,11 @@ def build(output: Path, bundle: Path) -> None:
         .replace("product-v1.js", product_js_name)
         .replace("product-v1.css", product_css_name)
     )
+    for image_name in ("workbench-desktop.png", "workbench-mobile.png"):
+        image = (product / image_name).read_bytes()
+        asset_name = hashed_name(image_name, image)
+        (product_output / asset_name).write_bytes(image)
+        product_html = product_html.replace(image_name, asset_name)
     (product_output / "index.html").write_text(product_html, encoding="utf-8")
 
 

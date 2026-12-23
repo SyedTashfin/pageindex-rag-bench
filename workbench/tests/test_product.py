@@ -48,6 +48,10 @@ def test_product_export_reuses_canonical_bundle(published_product):
     assert hashlib.sha256(script.read_bytes()).hexdigest()[:12] in script.name
     assert hashlib.sha256(style.read_bytes()).hexdigest()[:12] in style.name
     assert bundle.read_bytes() == DEFAULT_BUNDLE.read_bytes()
+    for name in ("workbench-desktop", "workbench-mobile"):
+        image = next((out / "product").glob(f"{name}.*.png"))
+        assert image.name in html
+        assert hashlib.sha256(image.read_bytes()).hexdigest()[:12] in image.name
 
 
 @pytest.mark.parametrize("width", [1440, 390, 320])
@@ -73,7 +77,11 @@ def test_product_responsive_real_explainer(browser, published_product, width):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(f"{url}product/")
     page.locator(".demo[data-loaded=true]").wait_for()
-    assert page.get_by_role("heading", level=1).inner_text().startswith("Find the failure")
+    preview = page.locator(".product-preview img")
+    assert preview.evaluate("(img) => img.complete && img.naturalWidth > 1000")
+    selected = preview.evaluate("(img) => img.currentSrc")
+    assert ("workbench-desktop" if width == 1440 else "workbench-mobile") in selected
+    assert page.get_by_role("heading", level=1).inner_text().startswith("Debug document AI")
     assert "secondary on-call" in page.locator("[data-question]").inner_text()
     assert page.locator("[data-handoff-answer]").inner_text() == "7 minutes"
     assert "No final answer" in page.locator("#demo-compare").inner_text()
