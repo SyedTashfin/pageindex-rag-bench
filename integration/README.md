@@ -28,6 +28,43 @@ The two runtime dependencies are the official [MCP Python SDK](https://github.co
 install PageIndex, Ollama or PostgreSQL. There are no API keys or model calls. Dependencies
 need network access once to install; the reviewer functions offline afterward.
 
+## Review your own bundle in a browser (no MCP host required)
+
+The same evidence workbench can open another validated v1 snapshot on your own computer.
+Start with the included independent retention fixture: both configurations recorded page 1,
+the accepted baseline answers seven days, and the rejected candidate answers fourteen days.
+The CLI example below flags this paired correctness regression even though the annotated
+page remains present. This is a hand-written interoperability example, not a model trial.
+
+From the repository root, build into a **new or empty** directory:
+
+```bash
+.venv-evidence/bin/python workbench/build.py --portable \
+  --bundle integration/examples/minimal-bundle.json \
+  --output /tmp/rag-retention-review
+.venv-evidence/bin/python -m http.server 8001 --bind 127.0.0.1 \
+  --directory /tmp/rag-retention-review
+```
+
+Open [http://127.0.0.1:8001/](http://127.0.0.1:8001/). Stop the server with Ctrl+C.
+Use your own local validated `--bundle` and a fresh output directory to inspect another
+snapshot. The build reuses the same strict validator as the offline MCP/CLI, rejects invalid
+or oversized evidence before writing anything, and copies the original snapshot exactly.
+The browser defaults to two distinct standard configurations when available, shows
+missing/not-run records separately, and allows source and raw trace inspection. A single
+configuration remains inspectable without inventing a comparison. Metrics are derived
+from executed observations; specialized Orchid-9 handoff/control narratives are omitted
+for arbitrary bundles. Select supplied control configurations directly in the dropdowns.
+
+This mode is strictly for local review. It builds no public product landing page, removes
+external provenance links (references remain plain declared metadata), and makes no
+model calls, uploads or third-party requests. The UI refuses to initialize on a non-loopback
+hostname, but that is not an authentication layer. **Do not upload or publicly serve the
+output directory**: it contains the exact potentially sensitive evidence JSON. Bind the
+local HTTP server to 127.0.0.1 and delete the generated directory when no longer needed.
+The separate public demonstration keeps its original synthetic Orchid-9 dataset and
+is unaffected by portable builds.
+
 ## Connect a local AI agent
 
 For a Hermes host, add the following to the existing `mcp_servers` mapping in its
