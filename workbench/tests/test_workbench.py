@@ -52,6 +52,7 @@ def test_versioned_export_keeps_canonical_bundle(published):
     assert evidence.name in script.read_text()
     html = (out / "index.html").read_text()
     assert script.name in html and style.name in html
+    assert 'href="./product/" aria-label="RAG Bench product overview"' in html
     assert (out / ".nojekyll").is_file()
 
 
