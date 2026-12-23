@@ -84,6 +84,11 @@ def test_comparison_responsive_and_read_only(browser, published, width):
     page.goto(url)
     page.get_by_role("heading", name="It found the right page but never answered.").wait_for()
     assert page.get_by_role("heading", level=1).inner_text().startswith("After how many minutes")
+    assert page.locator(".source-paper mark").text_content() == "seven minutes"
+    assert "EXTRACTED PAGE TEXT" in page.locator(".source-paper").text_content()
+    font_size = "e => parseFloat(getComputedStyle(e).fontSize)"
+    assert page.locator(".finding p").evaluate(font_size) >= 14
+    assert page.locator(".paper-text").evaluate(font_size) >= 15
     assert page.locator("[data-group-select=left]").input_value() == "pageindex-handoff-0.8.13"
     assert page.locator("[data-group-select=right]").input_value() == "pageindex-0.8.13"
     assert page.locator(".answer-panel").nth(0).locator(".answer-output").inner_text() == "7"
@@ -91,6 +96,8 @@ def test_comparison_responsive_and_read_only(browser, published, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     if width < 901:
         page.locator("[data-pane-button=inspector]").click()
+    else:
+        page.locator("[data-tab=evidence]").click()
     assert page.locator(".page-document").is_visible()
     assert "seven minutes" in page.locator(".page-document").inner_text()
     page.locator("[data-tab=trace]").click()
@@ -137,6 +144,10 @@ def test_keyboard_filter_and_every_record(browser, published):
     external, errors = local_only(page, url)
     page.goto(url)
     page.locator("[data-question=Q02]").wait_for()
+    assert page.locator(".activity-step").count() == 4
+    page.locator(".activity-step").nth(2).click()
+    assert page.locator(".trace-event").nth(2).get_attribute("open") is not None
+    page.locator("[data-tab=overview]").click()
     page.locator("#question-search").fill("fallback")
     assert page.locator(".question-row").count() == 1
     page.locator(".question-row").focus()

@@ -12,32 +12,39 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="RAG Bench workbench home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>RAG Bench</strong></a>
-    <span class="top-divider"></span><span class="workspace-name">Orchid-9 <span class="muted">/</span> Workbench</span><span class="workspace-guide">Choose question → compare outputs → inspect evidence</span>
-    <div class="top-actions"><span class="recorded"><span class="recorded-dot"></span> Recorded study</span><button class="quiet-btn" id="show-study" type="button">Study details</button><a class="source-btn" href="https://github.com/SyedTashfin/pageindex-rag-bench" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+    <span class="top-divider"></span><span class="workspace-name">Orchid-9 <span class="muted">/</span> Review <span class="workspace-guide">Compare AI answers with their source evidence</span></span>
+    <div class="top-actions"><span class="recorded"><span class="recorded-dot"></span> Recorded run</span><button class="quiet-btn" id="show-study" type="button">Study details</button><a class="source-btn" href="https://github.com/SyedTashfin/pageindex-rag-bench" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
   </header>
   <div class="mobile-nav" aria-label="Workspace panes">
     <button data-pane-button="queue" type="button" aria-pressed="false">Questions <span id="mobile-count"></span></button>
-    <button data-pane-button="compare" type="button" aria-pressed="true">Compare</button>
+    <button data-pane-button="compare" type="button" aria-pressed="true">Review</button>
     <button data-pane-button="inspector" type="button" aria-pressed="false">Evidence</button>
   </div>
   <main class="workbench" data-mobile-pane="compare">
+    <nav class="rail" aria-label="Workspace navigation">
+      <button class="rail-button rail-active" data-rail="queue" type="button" aria-label="Questions" title="Questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></button>
+      <button class="rail-button" data-rail="review" type="button" aria-label="Review selected question" title="Review selected question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4"/></svg></button>
+      <button class="rail-button" data-rail="study" type="button" aria-label="Study results" title="Study results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h16M8 17V9M12 17V5M16 17v-5"/></svg></button>
+      <a class="rail-button rail-source" href="https://github.com/SyedTashfin/pageindex-rag-bench" target="_blank" rel="noopener noreferrer" aria-label="Source repository" title="Source repository"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg></a>
+    </nav>
     <aside class="queue pane" aria-label="Question queue" data-pane="queue">
-      <div class="pane-heading"><div><p class="eyebrow">Synthetic document</p><h2>Questions</h2></div><span class="count" id="queue-count">–</span></div>
-      <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="question-search" placeholder="Find a question…" type="search" autocomplete="off"></label>
+      <div class="pane-heading"><h2>Questions</h2><span class="count" id="queue-count">–</span></div>
+      <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="question-search" placeholder="Find question" type="search" autocomplete="off"></label>
       <div class="queue-filters" aria-label="Question filter"><button data-filter="all" type="button" aria-pressed="true">All</button><button data-filter="failed" type="button" aria-pressed="false">Failures</button><button data-filter="correct" type="button" aria-pressed="false">Correct</button></div>
       <p class="queue-meta" id="queue-meta"></p>
       <nav class="question-list" id="question-list" aria-label="Questions"></nav>
       <div class="queue-bottom"><span class="small-icon" aria-hidden="true">◫</span><div><strong>Orchid-9 playbook</strong><small id="dataset-summary">Loading recorded study…</small></div></div>
     </aside>
-    <section class="compare pane" data-pane="compare" aria-label="Answer comparison">
-      <div class="compare-toolbar"><div class="crumb"><span class="muted">Study</span><span class="muted">/</span><span id="question-breadcrumb">Question</span></div><div class="question-controls"><button id="prev-question" type="button" aria-label="Previous question" title="Previous question">↑</button><button id="next-question" type="button" aria-label="Next question" title="Next question">↓</button></div></div>
-      <div class="compare-body" id="comparison"><div class="loading">Loading the recorded investigation…</div></div>
+    <section class="activity pane" aria-label="Source document and tool trace" data-pane="activity">
+      <div class="activity-heading"><span id="activity-title">Source document</span><span class="activity-status">Reference</span></div>
+      <div id="activity-content" class="activity-content"><div class="loading">Loading recorded activity…</div></div>
     </section>
-    <aside class="inspector pane" data-pane="inspector" aria-label="Evidence inspector">
-      <div class="inspector-heading"><h2>Inspector</h2><span class="inspector-run" id="inspector-run"></span></div>
-      <div class="inspector-tabs" aria-label="Inspector view"><button data-tab="evidence" type="button" aria-pressed="true">Evidence</button><button data-tab="trace" type="button" aria-pressed="false">Trace <span id="trace-count"></span></button><button data-tab="record" type="button" aria-pressed="false">Record</button></div>
-      <div id="inspector-content" class="inspector-content"><div class="loading">Loading evidence…</div></div>
-    </aside>
+    <section class="review pane" aria-label="Question review and inspector" data-pane="review">
+      <div class="review-topbar"><div class="crumb"><span class="muted">Orchid-9</span><span class="muted">/</span><span id="question-breadcrumb">Question</span></div><div class="question-controls"><button id="prev-question" type="button" aria-label="Previous question" title="Previous question">↑</button><button id="next-question" type="button" aria-label="Next question" title="Next question">↓</button></div></div>
+      <div class="review-tabs" aria-label="Review view"><button data-tab="overview" type="button" aria-pressed="true">Comparison</button><button data-tab="evidence" type="button" aria-pressed="false">Evidence</button><button data-tab="trace" type="button" aria-pressed="false">Trace <span id="trace-count"></span></button><button data-tab="record" type="button" aria-pressed="false">Record</button><span class="inspector-run" id="inspector-run"></span></div>
+      <div class="compare-body" id="comparison"><div class="loading">Loading the recorded investigation…</div></div>
+      <div id="inspector-content" class="inspector-content" hidden><div class="loading">Loading evidence…</div></div>
+    </section>
   </main>
   <footer class="statusbar"><span id="footer-summary">Recorded data · no live inference</span><span class="footer-end">Synthetic fixture only <span class="status-separator">·</span> Full corpus not yet scored</span></footer>
   <dialog id="study-dialog" aria-labelledby="study-title"><div class="dialog-head"><h2 id="study-title">Study details</h2><button class="quiet-btn" id="close-study" type="button">Close</button></div><div id="study-content" class="dialog-body"></div></dialog>

@@ -25,7 +25,7 @@ const judgeLabels = {
   ambiguous_abstention: "Ambiguous abstention", turn_budget: "No final answer", tool_envelope: "Tool output only",
   tool_error_envelope: "Tool error output", empty_envelope: "Empty output",
 };
-const state = { question: "Q02", left: "pageindex-handoff-0.8.13", right: "pageindex-0.8.13", inspect: "right", tab: "evidence", page: null, filter: "all", search: "", pane: "compare" };
+const state = { question: "Q02", left: "pageindex-handoff-0.8.13", right: "pageindex-0.8.13", inspect: "right", tab: "overview", page: null, filter: "all", search: "", pane: "compare" };
 let data;
 function group(id) { return data.groups.find(g => g.id === id); }
 function question() { return data.questions.find(q => q.id === state.question); }
@@ -61,15 +61,17 @@ function selectedTab() {
   $$("[data-tab]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.tab===state.tab)));
 }
 function mobilePane(pane) {
+  if(pane==="compare" && state.tab!=="overview"){state.tab="overview";renderInspector();}
+  if(pane==="inspector" && state.tab==="overview"){state.tab="evidence";renderInspector();}
   state.pane = pane;
   $(".workbench").dataset.mobilePane = pane;
   $$("[data-pane-button]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.paneButton===pane)));
 }
 function selectQuestion(id, goToComparison = false) {
-  state.question = id; state.page=null;
+  state.question = id; state.page=null;state.tab="overview";
   if (state.inspect === "oracle" && !oracle()) state.inspect="right";
   render();
-  $(".compare").scrollTop=0; $(".inspector").scrollTop=0;
+  $(".review").scrollTop=0; $(".activity").scrollTop=0;
   if (goToComparison) {
     mobilePane("compare");
     if (matchMedia("(max-width:900px)").matches) $(".question-head h1")?.focus();
@@ -87,7 +89,7 @@ function queue() {
   });
   $("#queue-count").textContent = String(all.length);
   $("#mobile-count").textContent = String(all.length);
-  $("#queue-meta").textContent = `${shown.length} of ${all.length} · compared against ${groupLabel(group(state.right))}`;
+  $("#queue-meta").textContent = `${shown.length} of ${all.length} questions`;
   $$("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===state.filter)));
   const list=$("#question-list"); clear(list);
   if(!shown.length) add(list,node("p","loading","No matching questions."));
@@ -109,7 +111,7 @@ function finding(q, right) {
   if (!right) { title="No observation for this selection."; detail="This configuration was not run for the selected question. Choose another recorded configuration."; }
   else if(state.left==="pageindex-handoff-0.8.13" && state.right==="pageindex-0.8.13" && right.gold_page_hit===true && right.correct===false && right.answer_shape!=="substantive" && handoff()?.correct){
     title="It found the right page but never answered.";
-    detail=`A separate bounded synthesis step returned ${q.reference??handoff().response}. It used the original agent’s returned text, not newly retrieved evidence. This post-hoc comparison is not proof of causal improvement.`;
+    detail=`One separate synthesis call used the same returned text and produced the correct answer. This is a post-hoc comparison, not a causal result.`;
   }
   else if(g.mode==="handoff"){
     title=right.correct?"Bounded handoff produced a correct answer.":"Bounded handoff did not produce an accepted answer.";
@@ -134,7 +136,7 @@ function finding(q, right) {
     title="Final answer does not match the reference.";
     detail="A substantive output was recorded but the manual rubric marked it incorrect. Inspect the source and answer rather than treating availability as correctness.";
   }
-  return add(node("section","finding"),node("span","finding-icon","◇"),add(node("div"),node("h2","",title),node("p","",detail)));
+  return add(node("section","finding"),add(node("div"),node("h2","",title),node("p","",detail)));
 }
 function groupSelect(side) {
   const select=node("select","answer-select");
@@ -152,17 +154,16 @@ function textOutput(o) {
   return node("p","answer-output",output);
 }
 function openInspector(mode,g) {
-  state.inspect=mode;state.page=null;renderComparison();renderInspector();
-  $(".inspector").scrollTop=0;mobilePane("inspector");
-  if(matchMedia("(max-width:900px)").matches) $(".inspector-heading h2")?.focus();
-  else $("[data-inspect='"+mode+"']")?.focus();
+  state.inspect=mode;state.page=null;state.tab="evidence";renderComparison();renderInspector();renderActivity();
+  $(".review").scrollTop=0;mobilePane("inspector");
+  $("[data-tab=evidence]")?.focus();
   ann(`Inspecting ${groupOption(g)}`);
 }
 function panel(side) {
   const g=group(state[side]), o=observation(state[side]), current=state.inspect===side;
   const box=node("article",`answer-panel${current?" is-inspected":""}`);
-  const head=add(node("div","answer-head"),add(node("div","answer-overline"),node("span","",side==="left"?"Comparison A":"Comparison B"),node("span","",o?"1 recorded attempt":"No attempt")),groupSelect(side));
-  const body=add(node("div","answer-body"),status(o),add(node("div","answer-meta"),node("span","",timed(o,g)),node("span","",o?shapeLabels[o.answer_shape]||o.answer_shape.replaceAll("_"," "):"No record")));
+  const head=add(node("div","answer-head"),node("span","comparison-label",side==="left"?"A":"B"),groupSelect(side));
+  const body=add(node("div","answer-body"),status(o),add(node("div","answer-meta"),node("span","",timed(o,g)),node("span","",o?shapeLabels[o.answer_shape]||o.answer_shape.replaceAll("_"," "):"No record"),node("span","attempt-count",o?"1 recorded attempt":"No attempt")));
   add(body,textOutput(o));
   if(o){
     const gold = goldState(o,g);
@@ -175,15 +176,15 @@ function panel(side) {
 function renderComparison() {
   const q=question(), right=observation(state.right), container=$("#comparison");clear(container);
   $("#question-breadcrumb").textContent=`${q.id} · ${q.answerable?"Factual":"Unanswerable"}`;
-  const header=add(node("header","question-head"),node("p","workbench-intro","Find out why document AI gets an answer wrong."),add(node("div","question-label"),node("span","q-code",q.id),node("span","",q.answerable?"Factual question":"Unanswerable question")),node("h1","",q.question),
-    add(node("div","reference"),node("span","reference-label","Gold reference"),node("b","",q.reference??"No answer in the fixture"),node("span","",q.evidence_pages.length?`· ${pageList(q.evidence_pages)}`:"· Abstention expected")));
+  const header=add(node("header","question-head"),add(node("div","question-label"),node("span","q-code",q.id),node("span","",q.answerable?"Factual question":"Unanswerable question")),node("h1","",q.question),
+    add(node("div","reference"),node("span","reference-label","Expected answer"),node("b","",q.reference??"No answer in the fixture"),node("span","",q.evidence_pages.length?`· ${pageList(q.evidence_pages)}`:"· Abstention expected")));
   const mini=node("div","mobile-summary");
   for(const [side,label] of [["left","Comparison A"],["right","Comparison B"]]){
     const o=observation(state[side]);const b=button("", "mobile-summary-button",()=>{const target=$("[data-group-select='"+side+"']");target?.scrollIntoView({block:"start"});target?.focus();});
     add(b,node("small","",label),node("strong",statusClass(o),verdict(o)),node("span","",timed(o,group(state[side]))));mini.append(b);
   }
   $("h1",header).tabIndex=-1;
-  add(container,header,finding(q,right),mini,add(node("div","compare-section-title"),node("h2","","Recorded answers"),node("span","",state.left==="pageindex-handoff-0.8.13"||state.right==="pageindex-handoff-0.8.13"?"Post-hoc intervention comparison":"Manual adjudication")),add(node("div","answers-grid"),panel("left"),panel("right")));
+  add(container,header,finding(q,right),mini,add(node("div","compare-section-title"),node("h2","","Recorded answers"),node("span","",state.left==="pageindex-handoff-0.8.13"||state.right==="pageindex-handoff-0.8.13"?"Post-hoc comparison":"Manual adjudication")),add(node("div","answers-grid"),panel("left"),panel("right")));
   const control=oracle();
   if(control){
     const card=add(node("section","control"),node("span","control-mark","◎"),add(node("div","control-content"),node("h3","","Known-page control"),node("p","",`Gold page supplied directly to the same local model; answer: ${typeof control.response==="string"?control.response:JSON.stringify(control.response)}.`),node("p","control-answer",`${verdict(control)} · ${timed(control,group(control.group_id))} · ${pageList(control.retrieved_pages)}`)));
@@ -266,8 +267,12 @@ function raw(o,g) {
   return section;
 }
 function renderInspector(){
-  selectedTab();const {g,o}=inspected();$("#inspector-run").textContent=g?`${groupLabel(g)} · ${g.version}`:"No selection";$("#trace-count").textContent=o?`(${o.tool_events.length})`:"";
+  selectedTab();const overview=state.tab==="overview";
+  $("#comparison").hidden=!overview;
+  $("#inspector-content").hidden=overview;
+  const {g,o}=inspected();$("#inspector-run").textContent=g?`${groupLabel(g)} · ${g.version}`:"No selection";$("#trace-count").textContent=o?`(${o.tool_events.length})`:"";
   const content=$("#inspector-content");clear(content);
+  if(overview)return;
   if(!o){add(content,node("p","loading","This question was not run in the selected configuration."));return;}
   if(state.tab==="evidence")add(content,evidence(o,g));else if(state.tab==="trace")add(content,trace(o));else add(content,raw(o,g));
 }
@@ -281,7 +286,47 @@ function study(){
   add(table,tbody);add(section,add(node("div","table-wrap"),table),node("p","","PageIndex version labels identify the package stack; the baseline labels do not claim a pgvector version. Handoff page hits are inherited, not new retrieval."),node("p","","On this synthetic fixture, the newer autonomous agent had 1/10 strict correct answers; the separate bounded handoff had 6/10 (6/8 factual, 0/2 explicit abstentions). These are observed results, not a causal or general accuracy claim."),node("h3","","Limits and reproducibility"));
   const ul=node("ul");data.limitations.forEach(x=>ul.append(node("li","",x)));add(section,ul,link("Read the experimental protocol and raw data ↗","https://github.com/SyedTashfin/pageindex-rag-bench/tree/main/experiments/orchid9"),node("h3","","Local full benchmark"),node("p","","The repository also includes the local inference application. The larger corpus has not been scored; this hosted workbench does not run the local API."));
 }
-function render(){queue();renderComparison();renderInspector();}
+function renderActivity(){
+  const q=question(),o=observation(state.right),g=group(state.right);
+  $("#activity-title").textContent="Source document";
+  const content=$("#activity-content");clear(content);
+  const selected = q.evidence_pages[0] ?? o?.retrieved_pages[0] ?? 1;
+  add(content,add(node("div","source-title"),node("span","file-symbol","▤"),add(node("div"),node("strong","",q.doc_id),node("small","",`Page ${selected} of ${data.pages.length} · synthetic fixture`))));
+  if(!q.evidence_pages.length){add(content,node("p","source-empty","No annotated answer page for this question."));}
+  else {
+    const text=data.pages.find(p=>p.number===selected)?.text;
+    if(text){
+      const page=node("article","source-paper");
+      const lines=text.split("\n");
+      add(page,node("p","paper-docname","ORCHID-9 • EXTRACTED PAGE TEXT"),node("h3","paper-title",lines.shift()));
+      const body=lines.filter(x=>x && !/^Fictional benchmark fixture|^\d+$/.test(x)).join(" ");
+      const paragraph=node("p","paper-text");
+      const needle=q.id==="Q02"?"seven minutes":q.reference;
+      const idx=typeof needle==="string"&&needle.length?body.toLowerCase().indexOf(needle.toLowerCase()):-1;
+      if(idx>=0) paragraph.append(document.createTextNode(body.slice(0,idx)),node("mark","",body.slice(idx,idx+needle.length)),document.createTextNode(body.slice(idx+needle.length)));
+      else paragraph.textContent=body;
+      add(page,paragraph,node("div","paper-footer",`Synthetic benchmark reference · ${selected}`));
+      add(content,page);
+    }
+  }
+  const linkButton=button("Inspect all pages", "source-open",()=>openInspector("right",g));
+  add(content,linkButton);
+  const traceHead=add(node("div","side-section-title"),node("h3","","Agent trace"),node("span","",`${o?.tool_events.length??0} calls`));
+  add(content,traceHead);
+  if(o?.tool_events.length){
+    const steps=node("div","activity-steps");
+    for(const event of o.tool_events){
+      const b=button("","activity-step",()=>{
+        state.inspect="right";state.page=null;state.tab="trace";renderComparison();renderInspector();mobilePane("inspector");
+        const detail=$$(".trace-event")?.[event.index-1];if(detail){detail.open=true;detail.scrollIntoView({block:"start"});$("summary",detail)?.focus();}
+      });
+      add(b,node("span","step-number",String(event.index).padStart(2,"0")),node("code","",event.name),node("span","step-result",event.is_error?"Error":event.returned_pages?.length?pageList(event.returned_pages):"OK"));steps.append(b);
+    }
+    add(content,steps);
+  }else add(content,node("p","activity-footnote","No tool calls recorded for this configuration."));
+  if(o) add(content,add(node("div","trace-end"),status(o),node("span","",seconds(o.elapsed_s))));
+}
+function render(){queue();renderComparison();renderInspector();renderActivity();}
 async function initialize() {
   try {
     const response=await fetch("./evidence-v1.json",{cache:"no-cache"});if(!response.ok)throw Error(`Evidence file HTTP ${response.status}`);
@@ -290,12 +335,16 @@ async function initialize() {
     $("#footer-summary").textContent=`${data.observations.length} recorded trials · No live inference`;
     $("#question-search").addEventListener("input",e=>{state.search=e.target.value;queue();});
     $$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{state.filter=b.dataset.filter;queue();}));
-    $$("[data-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;renderInspector();}));
+    $$("[data-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;renderInspector();$(".review").scrollTop=0;if(matchMedia("(max-width:900px)").matches){state.pane=state.tab==="overview"?"compare":"inspector";$(".workbench").dataset.mobilePane=state.pane;$$("[data-pane-button]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.paneButton===state.pane)));}}));
+    $$("[data-rail]").forEach(b=>b.addEventListener("click",()=>{
+      if(b.dataset.rail==="study"){$("#show-study").click();return;}
+      if(b.dataset.rail==="queue"){mobilePane("queue");$("#question-search").focus();return;}
+      state.tab="overview";renderInspector();mobilePane("compare");$("[data-tab=overview]").focus();
+    }));
     $$("[data-pane-button]").forEach(b=>b.addEventListener("click",()=>mobilePane(b.dataset.paneButton)));
     $("#prev-question").addEventListener("click",()=>{const i=data.questions.findIndex(q=>q.id===state.question);if(i>0)selectQuestion(data.questions[i-1].id);});
     $("#next-question").addEventListener("click",()=>{const i=data.questions.findIndex(q=>q.id===state.question);if(i<data.questions.length-1)selectQuestion(data.questions[i+1].id);});
     $("#show-study").addEventListener("click",()=>{study();$("#study-dialog").showModal();});$("#close-study").addEventListener("click",()=>$("#study-dialog").close());
-    $(".inspector-heading h2").tabIndex=-1;
     render();
   } catch(error) {
     $("#comparison").textContent=`Unable to read recorded evidence: ${error.message}. Open the source repository to inspect the raw study.`;
