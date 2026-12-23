@@ -15,11 +15,6 @@
     <span class="top-divider"></span><span class="workspace-name">Orchid-9 <span class="muted">/</span> Review <span class="workspace-guide">Compare AI answers with their source evidence</span></span>
     <div class="top-actions"><span class="recorded"><span class="recorded-dot"></span> Recorded run</span><button class="quiet-btn" id="show-study" type="button">Study details</button><a class="source-btn" href="https://github.com/SyedTashfin/pageindex-rag-bench" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
   </header>
-  <div class="mobile-nav" aria-label="Workspace panes">
-    <button data-pane-button="queue" type="button" aria-pressed="false">Questions <span id="mobile-count"></span></button>
-    <button data-pane-button="compare" type="button" aria-pressed="true">Review</button>
-    <button data-pane-button="inspector" type="button" aria-pressed="false">Evidence</button>
-  </div>
   <main class="workbench" data-mobile-pane="compare">
     <nav class="rail" aria-label="Workspace navigation">
       <button class="rail-button rail-active" data-rail="queue" type="button" aria-label="Questions" title="Questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></button>
@@ -28,7 +23,7 @@
       <a class="rail-button rail-source" href="https://github.com/SyedTashfin/pageindex-rag-bench" target="_blank" rel="noopener noreferrer" aria-label="Source repository" title="Source repository"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg></a>
     </nav>
     <aside class="queue pane" aria-label="Question queue" data-pane="queue">
-      <div class="pane-heading"><h2>Questions</h2><span class="count" id="queue-count">–</span></div>
+      <div class="pane-heading"><h2 id="queue-heading" tabindex="-1">Questions</h2><span class="count" id="queue-count">–</span><button class="mobile-only queue-close" data-pane-button="return" type="button" aria-label="Return to review">Done</button></div>
       <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="question-search" placeholder="Find question" type="search" autocomplete="off"></label>
       <div class="queue-filters" aria-label="Question filter"><button data-filter="all" type="button" aria-pressed="true">All</button><button data-filter="failed" type="button" aria-pressed="false">Failures</button><button data-filter="correct" type="button" aria-pressed="false">Correct</button></div>
       <p class="queue-meta" id="queue-meta"></p>
@@ -40,8 +35,8 @@
       <div id="activity-content" class="activity-content"><div class="loading">Loading recorded activity…</div></div>
     </section>
     <section class="review pane" aria-label="Question review and inspector" data-pane="review">
-      <div class="review-topbar"><div class="crumb"><span class="muted">Orchid-9</span><span class="muted">/</span><span id="question-breadcrumb">Question</span></div><div class="question-controls"><button id="prev-question" type="button" aria-label="Previous question" title="Previous question">↑</button><button id="next-question" type="button" aria-label="Next question" title="Next question">↓</button></div></div>
-      <div class="review-tabs" aria-label="Review view"><button data-tab="overview" type="button" aria-pressed="true">Comparison</button><button data-tab="evidence" type="button" aria-pressed="false">Evidence</button><button data-tab="trace" type="button" aria-pressed="false">Trace <span id="trace-count"></span></button><button data-tab="record" type="button" aria-pressed="false">Record</button><span class="inspector-run" id="inspector-run"></span></div>
+      <div class="review-topbar"><button class="mobile-only question-picker" data-pane-button="queue" type="button" aria-label="Browse questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Questions</button><div class="crumb"><span class="desktop-crumb muted">Orchid-9</span><span class="desktop-crumb muted">/</span><span id="question-breadcrumb">Question</span></div><div class="question-controls"><button id="prev-question" type="button" aria-label="Previous question" title="Previous question">↑</button><button id="next-question" type="button" aria-label="Next question" title="Next question">↓</button></div></div>
+      <div class="review-tabs" aria-label="Review view"><button data-tab="overview" type="button" aria-pressed="true"><span class="desktop-compare-label">Comparison</span><span class="mobile-only">Compare</span></button><button data-tab="evidence" type="button" aria-pressed="false">Evidence</button><button data-tab="trace" type="button" aria-pressed="false">Trace <span id="trace-count"></span></button><button data-tab="record" type="button" aria-pressed="false">Record</button><span class="inspector-run" id="inspector-run"></span></div>
       <div class="compare-body" id="comparison"><div class="loading">Loading the recorded investigation…</div></div>
       <div id="inspector-content" class="inspector-content" hidden><div class="loading">Loading evidence…</div></div>
     </section>

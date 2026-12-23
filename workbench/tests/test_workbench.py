@@ -94,10 +94,7 @@ def test_comparison_responsive_and_read_only(browser, published, width):
     assert page.locator(".answer-panel").nth(0).locator(".answer-output").inner_text() == "7"
     assert "No final answer" in page.locator(".answer-panel").nth(1).inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
-    if width < 901:
-        page.locator("[data-pane-button=inspector]").click()
-    else:
-        page.locator("[data-tab=evidence]").click()
+    page.locator("[data-tab=evidence]").click()
     assert page.locator(".page-document").is_visible()
     assert "seven minutes" in page.locator(".page-document").inner_text()
     page.locator("[data-tab=trace]").click()
@@ -173,5 +170,63 @@ def test_keyboard_filter_and_every_record(browser, published):
             else:
                 panel_text = page.locator(".answer-panel").nth(1).inner_text()
                 assert "No recorded observation" in panel_text
+    assert not external and not errors
+    context.close()
+
+
+@pytest.mark.parametrize("width", [320, 390])
+def test_mobile_review_is_compact_and_switchable(browser, published, width):
+    _, url = published
+    context = browser.new_context(
+        viewport={"width": width, "height": 844}, is_mobile=True, has_touch=True
+    )
+    page = context.new_page()
+    external, errors = local_only(page, url)
+    page.goto(url)
+    page.locator(".answer-panel").first.wait_for()
+    assert page.locator(".mobile-nav").count() == 0
+    assert page.locator(".compact-answer").first.inner_text() == "7"
+    assert page.locator(".compact-answer").nth(1).inner_text() == "Turn limit reached"
+    # Both real verdicts and scoped timings are on screen on first load, with
+    # the detailed original output available instead of duplicative summaries.
+    for side in range(2):
+        panel = page.locator(".answer-panel").nth(side)
+        assert panel.locator(".verdict").is_visible()
+        bounds = panel.bounding_box()
+        assert bounds and bounds["y"] + bounds["height"] < 818
+        assert not panel.locator(".run-details").is_visible()
+        assert panel.locator(".run-toggle").bounding_box()["height"] >= 44
+    assert "synthesis only" in page.locator(".compact-time").first.inner_text()
+    assert "agent loop" in page.locator(".compact-time").nth(1).inner_text()
+    assert "from 0.8.13" in page.locator("[data-group-select=left] option:checked").inner_text()
+    page.locator("[data-details=right]").tap()
+    assert page.locator("[data-details=right]").get_attribute("aria-expanded") == "true"
+    assert "PageIndexAPIError" in page.locator("#run-details-right").inner_text()
+    assert "Recorded tool calls" in page.locator("#run-details-right").inner_text()
+    page.locator("[data-details=right]").tap()
+    assert not page.locator("#run-details-right").is_visible()
+
+    page.locator(".reference-source").tap()
+    assert page.locator(".page-document mark").inner_text() == "seven minutes"
+    assert page.locator(".document-pages").bounding_box()["y"] < (
+        page.locator(".retrieval-record").bounding_box()["y"]
+    )
+    assert page.locator("#mobile-inspector-select").input_value() == "right"
+    page.locator("#mobile-inspector-select").select_option("left")
+    assert page.locator(".inspector-section h3").filter(has_text="Inherited evidence").is_visible()
+    page.locator("#mobile-inspector-select").select_option("right")
+    page.locator("[data-tab=trace]").tap()
+    assert page.locator(".trace-event").count() == 4
+    page.locator("[data-pane-button=queue]").tap()
+    assert page.locator("#queue-heading").is_visible()
+    page.locator("[data-pane-button=return]").tap()
+    assert page.locator("[data-tab=trace]").get_attribute("aria-pressed") == "true"
+    page.locator("[data-pane-button=queue]").tap()
+    page.locator("#question-search").fill("fallback")
+    assert page.locator(".question-row").count() == 1
+    page.locator(".question-row").tap()
+    assert page.locator(".question-head h1").inner_text().startswith("Which model")
+    assert page.locator("[data-tab=overview]").get_attribute("aria-pressed") == "true"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     assert not external and not errors
     context.close()
