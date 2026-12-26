@@ -1,10 +1,18 @@
 # PageIndex RAG Bench — Failure diagnosis workbench
 
+[![CI](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/ci.yml) [![Offline review](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/evidence-integration.yml/badge.svg)](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/evidence-integration.yml) [![Workbench Pages](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/workbench-pages.yml/badge.svg)](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/workbench-pages.yml)
+
 When a document agent retrieves the right page but returns no usable answer, an AI engineer needs to know whether to fix retrieval, tool orchestration, the synthesis step or abstention. **This workbench makes the recorded failure inspectable, not just a score.** Compare per-question responses, source-page provenance, tool arguments/errors and manual judgments across frozen configurations, then inspect a bounded intervention on exactly the pages the agent already returned.
 
 **Measured on one original fictional eight-page playbook (10 questions):** PageIndex 0.8.13 answered **1/10** correctly; one post-hoc grounded synthesis call per question using the *same already-returned evidence*, via a changed native Ollama interface, achieved **6/10**. All six gold-hit factual cases were answered; both unanswerable cases still received ambiguous `None`, and the empty-context case guessed. Separate oracle-page control: **8/8 factual** (gold pages supplied, not discovered). Newer-stack pgvector baseline: **9/10**. These are descriptive observations, not causal proof or a ranking across real-world documents. The 34-document corpus remains unscored by this study.
 
 **[Product overview](https://syedtashfin.github.io/pageindex-rag-bench/product/) · [Portfolio case study](https://syedtashfin.com/case-studies/rag-failure-diagnosis-workbench) · [Open the interactive evidence workbench](https://syedtashfin.github.io/pageindex-rag-bench/) · [Architecture and trust boundaries](docs/architecture.md) · [Evidence workbench and CLI guide](experiments/orchid9/diagnosis/README.md) · [Historical methodology](experiments/orchid9/README.md) · [Post-hoc intervention protocol](experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) · [Raw handoff records and judgments](experiments/orchid9/diagnosis/handoff-run/)**
+
+### What is deployed and verified?
+
+The public Workbench is a static GitHub Pages site displaying committed fictional evidence, not a document-upload service. The local review CLI and MCP tools run without inference. CI checks scoring, evidence integrity, bundle validation, and browser behavior before Pages deployment; the [offline dependency audit](.github/workflows/dependency-audit.yml) checks known Python package vulnerabilities. The separate local benchmark runtime has [documented upstream security advisories and constraints](SECURITY.md); use only manifest-verified or controlled PDFs. No public model, database or production agent is deployed.
+
+[Reproduce the checks or contribute](CONTRIBUTING.md) · [Security and limitations](SECURITY.md)
 
 ### Integrate with an AI agent or CI
 

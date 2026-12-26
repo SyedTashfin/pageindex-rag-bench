@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from . import sources
@@ -50,6 +51,9 @@ def doc_ids(manifest: dict) -> list[str]:
 
 def download(url: str, dest: str) -> int:
     """Stream a URL to dest. Returns bytes written."""
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None:
+        raise urllib.error.URLError("document downloads require an HTTPS URL without userinfo")
     tmp = dest + ".part"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     written = 0

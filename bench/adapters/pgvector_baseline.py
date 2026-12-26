@@ -20,6 +20,7 @@ buried, and an agentic variant of this baseline is the fair follow-up.
 from __future__ import annotations
 
 import os
+import re
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -118,13 +119,18 @@ def create_table_sql(table: str, dim: int) -> str:
     ``(doc_id, chunk_index)`` alone collides on the second page of every
     document.
     """
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", table):
+        raise ValueError("unsafe SQL table identifier")
+    dimension = int(dim)
+    if dimension <= 0:
+        raise ValueError("embedding dimension must be positive")
     return (
         f"CREATE TABLE IF NOT EXISTS {table} ("
         " doc_id text NOT NULL,"
         " page int NOT NULL,"
         " chunk_index int NOT NULL,"
         " chunk_chars int NOT NULL,"
-        f" embedding vector({int(dim)}) NOT NULL,"
+        f" embedding vector({dimension}) NOT NULL,"
         " text text NOT NULL,"
         " PRIMARY KEY (doc_id, page, chunk_index)"
         ")"
