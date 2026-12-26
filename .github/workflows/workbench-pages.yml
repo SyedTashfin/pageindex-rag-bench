@@ -10,12 +10,6 @@ on:
       - ".github/workflows/workbench-pages.yml"
       - ".github/requirements/offline.*"
   pull_request:
-    paths:
-      - "workbench/**"
-      - "integration/**"
-      - "experiments/orchid9/diagnosis/**"
-      - ".github/workflows/workbench-pages.yml"
-      - ".github/requirements/offline.*"
   workflow_dispatch:
 
 permissions:
