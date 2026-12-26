@@ -11,7 +11,9 @@ from bench.adapters.pgvector_baseline import create_table_sql
 from corpus.fetch import download
 
 
-@pytest.mark.parametrize("url", ["file:///tmp/fixture", "ftp://example.invalid", "http://user:pw@localhost"])
+@pytest.mark.parametrize(
+    "url", ["file:///tmp/fixture", "ftp://example.invalid", "http://user:pw@localhost", "http://:pw@localhost"]
+)
 def test_ollama_version_probe_rejects_non_http_or_credentials(monkeypatch, url):
     def forbidden(*args, **kwargs):
         pytest.fail("must reject unsafe URL before I/O")
@@ -21,7 +23,9 @@ def test_ollama_version_probe_rejects_non_http_or_credentials(monkeypatch, url):
     assert available_models() == []
 
 
-@pytest.mark.parametrize("url", ["file:///tmp/fixture", "http://example.invalid", "https://user:pw@example.invalid"])
+@pytest.mark.parametrize(
+    "url", ["file:///tmp/fixture", "http://example.invalid", "https://user:pw@example.invalid", "https://:pw@example.invalid"]
+)
 def test_corpus_download_rejects_non_https_or_credentials_before_io(monkeypatch, tmp_path, url):
     def forbidden(*args, **kwargs):
         pytest.fail("must reject unsafe URL before I/O")

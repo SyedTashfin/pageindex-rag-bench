@@ -47,7 +47,11 @@ def available_models(base: str = "http://127.0.0.1:11434") -> list[str]:
     url = os.environ.get("OLLAMA_API_BASE", base).rstrip("/") + "/api/tags"
     try:
         parsed = urllib.parse.urlsplit(url)
-        if parsed.scheme not in {"http", "https"} or not parsed.hostname or parsed.username:
+        if (
+            parsed.scheme not in {"http", "https"}
+            or not parsed.hostname
+            or parsed.username is not None
+        ):
             return []
         with urllib.request.urlopen(url, timeout=5) as response:
             payload = json.load(response)
