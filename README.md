@@ -1,4 +1,4 @@
-# PageIndex RAG Bench — Failure diagnosis workbench
+# RetrievalReplay — RAG failure diagnosis workbench
 
 [![CI](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/ci.yml) [![Offline review](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/evidence-integration.yml/badge.svg)](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/evidence-integration.yml) [![Workbench Pages](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/workbench-pages.yml/badge.svg)](https://github.com/SyedTashfin/pageindex-rag-bench/actions/workflows/workbench-pages.yml)
 
@@ -8,13 +8,26 @@ When a document agent retrieves the right page but returns no usable answer, an 
 
 **[Product overview](https://syedtashfin.github.io/pageindex-rag-bench/product/) · [Portfolio case study](https://syedtashfin.com/case-studies/rag-failure-diagnosis-workbench) · [Open the interactive evidence workbench](https://syedtashfin.github.io/pageindex-rag-bench/) · [Architecture and trust boundaries](docs/architecture.md) · [Evidence workbench and CLI guide](experiments/orchid9/diagnosis/README.md) · [Historical methodology](experiments/orchid9/README.md) · [Post-hoc intervention protocol](experiments/orchid9/diagnosis/HANDOFF_PROTOCOL.md) · [Raw handoff records and judgments](experiments/orchid9/diagnosis/handoff-run/)**
 
+## Why this matters to a product team
+
+A helpdesk or document-assistant team gets a failing evaluation and must decide what to change before the next release. Rebuilding the index when the actual failure was a tool error or an incomplete final answer wastes engineering time. RetrievalReplay keeps the original response, retrieved pages, tool trace and judgment together so the reviewer can distinguish these cases before changing the system. It does not claim measured time or cost savings.
+
+**Try a decision in one minute:** [open the workbench](https://syedtashfin.github.io/pageindex-rag-bench/), inspect Q02, and compare the two recorded versions. The target page was found, but PageIndex ended without a final answer. A subsequent call using returned text answered seven minutes. The team would investigate synthesis or orchestration first, not assume retrieval was broken. Because the interface, prompt and generation budget also changed, this observation cannot isolate a single cause.
+
+| Engineering decision | Benefit for the review process | Tradeoff / boundary |
+| --- | --- | --- |
+| Freeze source records, judgments and content-addressed artifacts | Reproduce an investigation without paying for inference or changing the evidence | Recorded judgments may themselves be wrong; hashes identify bytes, not authorship |
+| Separate retrieval, response and abstention checks | Locate the stage that needs investigation | A page hit is not proof of grounding, and the ten-question pilot is not the full corpus |
+| Use one bounded validator and paired comparison in CLI/MCP | Put evidence inspection in the engineer's existing workflow | The gate checks supplied scores and comparable scope; it is not semantic grading or release approval |
+| Serve a static public replay; keep user bundles local | No hosted model, database or upload service is needed | The public demo shows only the fictional fixture; a connected MCP host may send excerpts to its own model |
+
 ### What is deployed and verified?
 
 The public Workbench is a static GitHub Pages site displaying committed fictional evidence, not a document-upload service. The local review CLI and MCP tools run without inference. CI checks scoring, evidence integrity, bundle validation, and browser behavior before Pages deployment; the [offline dependency audit](.github/workflows/dependency-audit.yml) checks known Python package vulnerabilities. The separate local benchmark runtime has [documented upstream security advisories and constraints](SECURITY.md); use only manifest-verified or controlled PDFs. No public model, database or production agent is deployed.
 
 [Reproduce the checks or contribute](CONTRIBUTING.md) · [Security and limitations](SECURITY.md)
 
-### Integrate with an AI agent or CI
+## Quickstart: integrate with an AI agent or CI
 
 The [local MCP server and regression CLI](integration/README.md) accept a bounded,
 validated evidence snapshot, including the supplied Orchid-9 records or a compatible
@@ -47,7 +60,7 @@ or add the optional [RAG evidence review skill](integration/skills/rag-evidence-
 The gate consumes producer-provided judgments, flags missing or regressing cases, and
 does not semantically score answers or issue deployment authorization.
 
-### Inspect the evidence offline
+## Quickstart: inspect the evidence offline
 
 ```bash
 # No model, database or API call required.

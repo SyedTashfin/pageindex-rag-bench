@@ -1,6 +1,6 @@
-# How RAG Bench explains a failed answer
+# How RetrievalReplay explains a failed answer
 
-**Did the assistant miss the right page, or did it find the page and still fail to answer?** Those failures need different fixes. RAG Bench lets a reviewer follow one question back to the pages, tool calls and final response that were actually recorded. No model runs while someone inspects the results.
+**Did the assistant miss the right page, or did it find the page and still fail to answer?** Those failures need different fixes. RetrievalReplay lets a reviewer follow one question back to the pages, tool calls and final response that were actually recorded. No model runs while someone inspects the results.
 
 [Open the public workbench](https://syedtashfin.github.io/pageindex-rag-bench/) and select **Q02**. The expected answer in the fictional playbook is *seven minutes*. The newer PageIndex agent obtained the relevant page but ran out of turns. A later one-call answer step using the text it had already retrieved returned “7”. That makes the final-answer step worth investigating **before** rebuilding the search index. It does not show that changing only the turn limit would fix the issue.
 

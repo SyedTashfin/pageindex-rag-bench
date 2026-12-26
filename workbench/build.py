@@ -46,7 +46,9 @@ def local_html(html: str, digest: str) -> str:
         "from the synthetic Orchid-9 study.",
         "Review a validated, locally supplied recorded evidence snapshot.",
     )
-    html = html.replace("RAG Bench — Failure workbench", "RAG Bench — Local evidence review")
+    html = html.replace(
+        "RetrievalReplay — Failure workbench", "RetrievalReplay — Local evidence review"
+    )
     # These are fixed source markup replacements, not substitutions on producer data.
     html = re.sub(
         r'<a class="brand"[^>]+>(.*?)</a>',
