@@ -81,6 +81,7 @@ def test_product_responsive_real_explainer(browser, published_product, width):
     assert preview.evaluate("(img) => img.complete && img.naturalWidth > 1000")
     selected = preview.evaluate("(img) => img.currentSrc")
     assert ("workbench-desktop" if width == 1440 else "workbench-mobile") in selected
+    assert page.title().startswith("RetrievalReplay")
     assert page.get_by_role("heading", level=1).inner_text().startswith("Debug document AI")
     assert "secondary on-call" in page.locator("[data-question]").inner_text()
     assert page.locator("[data-handoff-answer]").inner_text() == "7 minutes"

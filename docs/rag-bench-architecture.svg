@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="770" viewBox="0 0 900 770" role="img" aria-labelledby="title desc">
-  <title id="title">How a recorded answer reaches the RAG Bench workbench</title>
+  <title id="title">How a recorded answer reaches the RetrievalReplay workbench</title>
   <desc id="desc">Local experiments generate recorded attempts. The exporter combines these with manual judgments in one frozen evidence bundle. Two independent readers consume the same bytes: a public static workbench for people, and a local validated evidence reader for a private browser, CLI or seven MCP tools. Neither reader runs a model.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M1 0.8 L6 3.5 L1 6.2" fill="none" stroke="#525754" stroke-linecap="round" stroke-linejoin="round"/></marker>
