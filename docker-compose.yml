@@ -1,5 +1,5 @@
 # pgvector for the baseline. Port 5433 to avoid colliding with a local Postgres
-# on 5432. `docker compose up -d` then `PGVECTOR_DSN` above matches by default.
+# on 5432. The development credentials are only for a loopback-bound database.
 services:
   pgvector:
     image: pgvector/pgvector:pg17
@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: ragbench
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - ragbench-pgdata:/var/lib/postgresql/data
     healthcheck:

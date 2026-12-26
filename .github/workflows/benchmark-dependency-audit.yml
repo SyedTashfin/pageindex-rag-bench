@@ -1,0 +1,38 @@
+name: Benchmark runtime advisory audit
+on:
+  # The non-deployed local research harness has separate upstream dependencies.
+  # This is deliberately separate from the published Workbench release path.
+  schedule:
+    - cron: '45 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install hash-pinned vulnerability scanner
+        run: python -m pip install --require-hashes -r .github/requirements/audit.txt
+      - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3
+      - name: Resolve current supported Linux benchmark and demo dependencies
+        run: |
+          mkdir -p reports
+          uv pip compile --python-version 3.12 --python-platform x86_64-manylinux_2_28 \
+            --generate-hashes pyproject.toml --extra demo -o reports/benchmark-linux.txt
+      - name: Report known dependency advisories without suppressing findings
+        run: |
+          pip-audit --strict --no-deps --disable-pip -r reports/benchmark-linux.txt \
+            --format json --output reports/benchmark-dependency-audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: benchmark-runtime-dependency-audit
+          path: reports/
+          retention-days: 7

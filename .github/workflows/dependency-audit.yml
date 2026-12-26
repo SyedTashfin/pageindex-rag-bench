@@ -1,0 +1,40 @@
+name: Offline dependency audit
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install hash-pinned vulnerability scanner
+        run: python -m pip install --require-hashes -r .github/requirements/audit.txt
+      - name: Audit offline evidence and Workbench verification dependencies
+        run: |
+          mkdir -p reports
+          pip-audit --strict --no-deps --disable-pip -r .github/requirements/offline.txt \
+            --format json --output reports/offline-dependency-audit.json
+      - name: Scan offline reviewer and static renderer Python code
+        if: always()
+        run: |
+          mkdir -p reports
+          bandit -r integration workbench -ll -ii -x 'integration/tests,workbench/tests' \
+            -f json -o reports/offline-static-audit.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: offline-dependency-audit
+          path: reports/
+          retention-days: 7

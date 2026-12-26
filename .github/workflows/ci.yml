@@ -6,31 +6,56 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
-      - uses: astral-sh/setup-uv@v3
-        # No enable-cache: there is no uv.lock in this repository, and the setup
-        # action fails outright when its cache-dependency-glob matches nothing.
-        # The CI dependency set is four packages, so caching buys little anyway.
-
-      - name: Install
-        # Scoring tests and the adapter helpers under test import numpy and
-        # pgvector (for the Vector type used in the baseline's SQL params).
-        # They deliberately need no database, no model, and no litellm, so this
-        # install stays small and the suite stays fast and offline-capable.
+      - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3
+        # Install from a committed, hash-verified dependency set.
+      - name: Install offline verification dependencies
         run: |
           uv venv --python 3.12
-          uv pip install --python .venv/bin/python pytest numpy pgvector ruff jsonschema
+          uv pip sync --require-hashes .github/requirements/offline.txt
 
       - name: Lint
         run: .venv/bin/ruff check .
 
       - name: Scoring and adapter tests
         run: .venv/bin/python -m pytest tests -q
+
+      - name: Build and verify Python package
+        run: |
+          uv build --out-dir dist
+          .venv/bin/python - <<'PY'
+          import pathlib, tarfile, zipfile
+          root = pathlib.Path('dist')
+          for path in [*root.glob('*.tar.gz'), *root.glob('*.whl')]:
+              if path.suffix == '.gz':
+                  with tarfile.open(path) as archive:
+                      names = archive.getnames()
+              else:
+                  with zipfile.ZipFile(path) as archive:
+                      names = archive.namelist()
+              assert any(name.endswith('corpus/manifest.json') for name in names), path
+              assert any(name.endswith('app/index.html') for name in names), path
+              assert not any('/.venv' in name or '/corpus/documents/' in name
+                             or '/results/raw/' in name for name in names), path
+          assert len(list(root.glob('*.tar.gz'))) == len(list(root.glob('*.whl'))) == 1
+          PY
+          uv pip install --no-deps dist/*.whl
+          (cd "$RUNNER_TEMP" && "$GITHUB_WORKSPACE/.venv/bin/pi-bench" --help)
 
       - name: Synthetic pilot evidence integrity
         run: |
@@ -49,9 +74,12 @@ jobs:
           python3 experiments/orchid9/diagnosis/build_bundle.py --check
 
   manifest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Manifest integrity
         # The corpus itself is fetched, never committed, so CI cannot hash the
         # documents. What it can check is that the manifest is internally

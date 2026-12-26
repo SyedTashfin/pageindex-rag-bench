@@ -34,8 +34,20 @@ dev = ["pytest>=8.0", "ruff>=0.6", "jsonschema>=4.23"]
 pi-bench = "bench.run:main"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build]
+# Build only intended application/benchmark sources; never include temporary
+# environments, downloaded documents, caches or private local evidence.
+exclude = [
+    "/.venv*", "/venv", "/corpus/documents", "/corpus/annotations",
+    "/corpus/pageindex_store", "/corpus/indexed_docs.json", "/results/raw",
+    "/.env*", "*.local.yaml",
+]
+
+[tool.hatch.build.targets.sdist]
+include = ["/app", "/bench", "/corpus", "/README.md", "/LICENSE", "/NOTICE", "/THIRD_PARTY.md", "/pyproject.toml"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["bench", "corpus", "app"]
